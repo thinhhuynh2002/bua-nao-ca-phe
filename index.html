@@ -75,7 +75,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .card.locked{opacity:.65}
 .card .ic{width:44px;height:44px;border-radius:10px;background:var(--panel);display:grid;place-items:center;color:var(--accent)}
 .card .ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.card p{margin:0;color:var(--muted);font-size:12.5px}
+.card p{margin:0;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.card .btn{flex:none}
 .price{font:800 16px var(--font-d);color:var(--accent);font-variant-numeric:tabular-nums}
 .fld{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
 .fld input[type=text]{background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--fg);padding:9px 12px;font:700 16px var(--font-d);width:100%}
@@ -236,6 +237,8 @@ input[type=range]{accent-color:var(--accent);width:150px}
 .pl{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .pl-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .pl-row b{font-variant-numeric:tabular-nums}
+.pl>.lbl{text-align:center}
+.pl .gold,.pl .gold b,.pl .gold span{color:#e8b53c!important;font-weight:800}
 .pl-row.sub{padding-left:14px;color:var(--muted);font-size:13px}
 .pl-row.sum{border-top:1px dashed var(--line);padding-top:6px;font-weight:700}
 .pl-profit{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:6px;padding:10px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
@@ -500,7 +503,8 @@ body.pvfocus .hud,body.pvfocus #bPause,body.pvfocus #bSet,body.pvfocus #tickets,
 #app.setup #shopBody{display:flex;flex-direction:column;gap:5px}
 #app.setup #shopSheet .pbar{gap:6px}#app.setup #shopSheet .pbar .psel{min-width:0;font-size:12px}
 #app.setup #shopSheet .tbl-row{gap:6px;padding-bottom:2px}
-#app.setup #shopSheet .grid{display:flex;gap:6px;overflow-x:auto}#app.setup #shopSheet .grid .card{flex:none;width:190px;padding:6px 8px;gap:3px}
+#app.setup #shopSheet .grid{display:flex;gap:6px;overflow-x:auto;flex:none;align-items:flex-start}#app.setup #shopSheet .grid .card{flex:none;width:190px;height:auto;padding:6px 8px;gap:3px;overflow:hidden}
+#app.setup #shopSheet .grid .card .btn{margin-top:2px}
 #app.setup #shopSheet .card .ic{width:26px;height:26px}#app.setup #shopSheet .card .ic svg{width:20px;height:20px}
 #app.setup #shopSheet .card p{font-size:11px;margin:0}
 /* ---- v43 ---- */
@@ -671,7 +675,7 @@ body.pvOpen #bHide,body.pvOpen #bShow{display:none!important}
 </style>
 
 <div id="app">
-  <div id="verTag">v1.0.4</div>
+  <div id="verTag">v1.0.8</div>
   <canvas id="c"></canvas>
   <canvas id="rainCv"></canvas>
   <div class="bubbles" id="bubbles"></div>
@@ -752,7 +756,7 @@ body.pvOpen #bHide,body.pvOpen #bShow{display:none!important}
   </div>
   <div id="coach" hidden></div>
   <div id="setupCheck" hidden></div>
-  <div class="modal" id="mGift" hidden><div class="sheet"><svg class="bgtree" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M200 40l22 52-10-2 40 62-14-2 52 78-18-2 56 90H72l56-90-18 2 52-78-14 2 40-62-10 2z" fill="#1f7a3c"/><path d="M200 40l22 52-10-2 40 62-14-2 52 78-18-2 56 90H200z" fill="#2a9a4c" opacity=".55"/><rect x="186" y="412" width="28" height="40" fill="#6a4426"/><path d="M200 18l6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" fill="#ffd24a"/><circle cx="170" cy="150" r="8" fill="#e8402a"/><circle cx="232" cy="190" r="8" fill="#ffd24a"/><circle cx="150" cy="240" r="9" fill="#4a8ae8"/><circle cx="252" cy="280" r="9" fill="#e8402a"/><circle cx="120" cy="330" r="10" fill="#ffd24a"/><circle cx="214" cy="330" r="9" fill="#e86ab0"/><circle cx="282" cy="370" r="10" fill="#4a8ae8"/><circle cx="170" cy="392" r="9" fill="#e8402a"/><path d="M110 140l18 20M300 200l-14 22M92 300l20 16" stroke="#fff" stroke-width="3" opacity=".7"/><rect x="64" y="448" width="70" height="56" fill="#d8342a"/><rect x="94" y="448" width="10" height="56" fill="#ffd24a"/><rect x="64" y="470" width="70" height="9" fill="#ffd24a"/><rect x="146" y="466" width="58" height="38" fill="#2a6ad0"/><rect x="170" y="466" width="9" height="38" fill="#fff"/><rect x="226" y="452" width="64" height="52" fill="#2f9a52"/><rect x="252" y="452" width="9" height="52" fill="#ffd24a"/><rect x="302" y="470" width="50" height="34" fill="#9a3ac0"/><rect x="323" y="470" width="8" height="34" fill="#ffd24a"/><g fill="#fff" opacity=".8"><circle cx="40" cy="60" r="3"/><circle cx="350" cy="90" r="3"/><circle cx="60" cy="200" r="2.5"/><circle cx="340" cy="260" r="3"/><circle cx="30" cy="380" r="2.5"/><circle cx="372" cy="400" r="3"/></g></svg><div class="gc"><h2>Merry Christmas</h2><p>Cảm ơn bạn đã chơi, hãy nhận lấy món quà nhỏ này nhân dịp Noel 2025.</p><button id="bClaim" type="button">Nhận quà</button></div></div></div>
+  <div class="modal" id="mGift" hidden><div class="sheet"><svg class="bgtree" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M200 40l22 52-10-2 40 62-14-2 52 78-18-2 56 90H72l56-90-18 2 52-78-14 2 40-62-10 2z" fill="#1f7a3c"/><path d="M200 40l22 52-10-2 40 62-14-2 52 78-18-2 56 90H200z" fill="#2a9a4c" opacity=".55"/><rect x="186" y="412" width="28" height="40" fill="#6a4426"/><path d="M200 18l6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" fill="#ffd24a"/><circle cx="170" cy="150" r="8" fill="#e8402a"/><circle cx="232" cy="190" r="8" fill="#ffd24a"/><circle cx="150" cy="240" r="9" fill="#4a8ae8"/><circle cx="252" cy="280" r="9" fill="#e8402a"/><circle cx="120" cy="330" r="10" fill="#ffd24a"/><circle cx="214" cy="330" r="9" fill="#e86ab0"/><circle cx="282" cy="370" r="10" fill="#4a8ae8"/><circle cx="170" cy="392" r="9" fill="#e8402a"/><path d="M110 140l18 20M300 200l-14 22M92 300l20 16" stroke="#fff" stroke-width="3" opacity=".7"/><rect x="64" y="448" width="70" height="56" fill="#d8342a"/><rect x="94" y="448" width="10" height="56" fill="#ffd24a"/><rect x="64" y="470" width="70" height="9" fill="#ffd24a"/><rect x="146" y="466" width="58" height="38" fill="#2a6ad0"/><rect x="170" y="466" width="9" height="38" fill="#fff"/><rect x="226" y="452" width="64" height="52" fill="#2f9a52"/><rect x="252" y="452" width="9" height="52" fill="#ffd24a"/><rect x="302" y="470" width="50" height="34" fill="#9a3ac0"/><rect x="323" y="470" width="8" height="34" fill="#ffd24a"/><g fill="#fff" opacity=".8"><circle cx="40" cy="60" r="3"/><circle cx="350" cy="90" r="3"/><circle cx="60" cy="200" r="2.5"/><circle cx="340" cy="260" r="3"/><circle cx="30" cy="380" r="2.5"/><circle cx="372" cy="400" r="3"/></g></svg><div class="gc"><h2>Merry Christmas</h2><p>Cảm ơn bạn đã chơi, hãy nhận lấy món quà nhỏ này nhân dịp Noel.</p><button id="bClaim" type="button">Nhận quà</button></div></div></div>
   <div class="modal" id="mHelp" hidden><div class="sheet" id="helpSheet" style="max-width:560px"></div></div>
   <div class="modal" id="mSet" hidden><div class="sheet" id="setSheet" style="max-width:460px"></div></div>
   <div class="modal" id="mIntro" hidden>
@@ -813,21 +817,21 @@ const RECIPES = [
   {id:'den_da', n:'Cà phê đen đá', say:['đen đá','ly cà phê đen đá'], price:20000, lvl:1, m:0, ing:['phin','duong','da'], how:'Phin + đường + đá. Chỉ khi khách dặn "không đường" thì pha phin + đá.'},
   {id:'sua',    n:'Cà phê sữa',    say:['ly cà phê sữa','cà phê sữa đá'], price:25000, lvl:1, m:0, ing:['phin','sua_dac','da'], how:'Phin + sữa đặc + đá.'},
   {id:'bac_xiu',n:'Bạc xỉu',       say:['ly bạc xỉu','bạc xỉu đá'], price:28000, lvl:2, m:0, ing:['phin','sua_dac','sua_tuoi','da'], how:'Nhiều sữa, ít cà phê: phin + sữa đặc + sữa tươi + đá.'},
-  {id:'muoi',   n:'Cà phê muối',   say:['ly cà phê muối'], price:32000, lvl:3, m:0, ing:['phin','duong','kem_muoi','da'], how:'Phin + đường + kem muối phủ mặt + đá.'},
-  {id:'trung',  n:'Cà phê trứng',  say:['ly cà phê trứng'], price:38000, lvl:4, m:0, ing:['phin','kem_trung','sua_dac'], how:'Phin + sữa đặc, phủ lớp kem trứng.'},
-  {id:'dua',    n:'Cà phê dừa',    say:['ly cà phê dừa','cà phê dừa đá'], price:36000, lvl:5, m:0, ing:['phin','sua_dac','nuoc_cot_dua','da'], how:'Phin + sữa đặc + nước cốt dừa + đá.'},
+  {id:'muoi',   n:'Cà phê muối',   say:['ly cà phê muối'], price:32000, lvl:3, m:0, ing:['phin','sua_dac','kem_muoi','da'], how:'Phin + sữa đặc + kem muối phủ mặt + đá viên.'},
+  {id:'trung',  n:'Cà phê trứng',  say:['ly cà phê trứng'], price:38000, lvl:5, m:0, ing:['phin','kem_trung','sua_dac'], how:'Phin + sữa đặc, phủ lớp kem trứng.'},
+  {id:'dua',    n:'Cà phê dừa',    say:['ly cà phê dừa','cà phê dừa đá'], price:36000, lvl:4, m:0, ing:['phin','sua_dac','nuoc_cot_dua','da'], how:'Phin + sữa đặc + nước cốt dừa + đá.'},
   {id:'cheese', n:'Cà phê kem cheese', say:['ly cà phê kem cheese','cà phê cheese'], price:42000, lvl:6, m:0, ing:['phin','sua_dac','sua_tuoi','da','kem_cheese'], how:'Phin + sữa đặc + sữa tươi + đá viên + kem cheese phủ mặt.'},
-  {id:'espresso',n:'Espresso',     say:['ly espresso'], price:25000, lvl:1, m:1, ing:['espresso'], how:'Một shot espresso từ máy.'},
-  {id:'americano',n:'Americano',   say:['ly americano'], price:35000, lvl:1, m:1, ing:['espresso','nuoc_nong'], how:'Espresso pha loãng với nước nóng.'},
-  {id:'latte',  n:'Latte',         say:['ly latte'], price:45000, lvl:1, m:2, ing:['espresso','sua_hap'], how:'Espresso + nhiều sữa hấp.'},
-  {id:'capu',   n:'Cappuccino',    say:['ly cappuccino'], price:48000, lvl:1, m:2, ing:['espresso','sua_hap','bot_sua'], how:'Espresso + sữa hấp + lớp bọt sữa dày.'},
-  {id:'mocha',  n:'Mocha',         say:['ly mocha'], price:52000, lvl:1, m:3, ing:['espresso','socola','sua_hap'], how:'Espresso + siro chocolate + sữa hấp.'},
+  {id:'espresso',n:'Espresso',     say:['ly espresso'], price:25000, lvl:3, m:1, ing:['espresso'], how:'Một shot espresso từ máy.'},
+  {id:'americano',n:'Americano',   say:['ly americano'], price:35000, lvl:4, m:1, ing:['espresso','nuoc_nong'], how:'Espresso pha loãng với nước nóng.'},
+  {id:'latte',  n:'Latte',         say:['ly latte'], price:45000, lvl:5, m:2, ing:['espresso','sua_hap'], how:'Espresso + nhiều sữa hấp.'},
+  {id:'capu',   n:'Cappuccino',    say:['ly cappuccino'], price:48000, lvl:6, m:2, ing:['espresso','sua_hap','bot_sua'], how:'Espresso + sữa hấp + lớp bọt sữa dày.'},
+  {id:'mocha',  n:'Mocha',         say:['ly mocha'], price:52000, lvl:6, m:2, ing:['espresso','socola','sua_hap'], how:'Espresso + siro chocolate + sữa hấp.'},
   {id:'latte_caramel', n:'Latte caramel', say:['ly latte caramel'], price:50000, lvl:7, m:2, ing:['espresso','sua_tuoi','caramel','da'], how:'Espresso + sữa tươi + siro caramel + đá viên.'},
-  {id:'affogato', n:'Affogato', say:['ly affogato'], price:55000, lvl:8, m:2, ing:['espresso','kem_vani'], how:'Shot espresso rót lên viên kem vani.'},
-  {id:'phindi', n:'Phindi Hạnh nhân', say:['ly phindi hạnh nhân'], price:48000, lvl:9, m:3, ing:['phin','sua_dac','sua_tuoi','hanh_nhan','thach','da'], how:'Phin + sữa đặc + sữa tươi + siro hạnh nhân + thạch cà phê + đá viên.'},
-  {id:'frappuccino', n:'Frappuccino', say:['ly frappuccino'], price:62000, lvl:10, m:3, ing:['espresso','sua_tuoi','duong','caramel','da_xay','whip'], how:'Espresso + sữa tươi + đường + siro caramel + đá xay + whipping cream.'},
-  {id:'socola_xay', n:'Socola đá xay', say:['ly socola đá xay','socola đá xay'], price:58000, lvl:10, m:3, ing:['sua_tuoi','sua_dac','duong','socola','da_xay'], how:'Sữa tươi + sữa đặc + đường + siro chocolate + đá xay.'},
-  {id:'macchiato',n:'Macchiato',   say:['ly macchiato'], price:50000, lvl:1, m:3, ing:['espresso','bot_sua'], how:'Espresso chấm một lớp bọt sữa.'}
+  {id:'affogato', n:'Affogato', say:['ly affogato'], price:55000, lvl:7, m:2, ing:['espresso','kem_vani'], how:'Shot espresso rót lên viên kem vani.'},
+  {id:'phindi', n:'Phindi Hạnh nhân', say:['ly phindi hạnh nhân'], price:48000, lvl:7, m:3, ing:['phin','sua_dac','sua_tuoi','hanh_nhan','thach','da'], how:'Phin + sữa đặc + sữa tươi + siro hạnh nhân + thạch cà phê + đá viên.'},
+  {id:'frappuccino', n:'Frappuccino', say:['ly frappuccino'], price:62000, lvl:9, m:3, ing:['espresso','sua_tuoi','duong','caramel','da_xay','whip'], how:'Espresso + sữa tươi + đường + siro caramel + đá xay + whipping cream.'},
+  {id:'socola_xay', n:'Socola đá xay', say:['ly socola đá xay','socola đá xay'], price:58000, lvl:8, m:3, ing:['sua_tuoi','sua_dac','duong','socola','da_xay'], how:'Sữa tươi + sữa đặc + đường + siro chocolate + đá xay.'},
+  {id:'macchiato',n:'Macchiato',   say:['ly macchiato'], price:50000, lvl:5, m:2, ing:['espresso','bot_sua'], how:'Espresso chấm một lớp bọt sữa.'}
 ];
 const LV = [0, 8, 20, 38, 60, 90, 130, 175, 225, 280, 340, 405, 475, 550, 630, 715, 805, 900, 1000, 1105].map(v => Math.round(v * 1.4));   // số ly đã bán để đạt cấp 1..20 (đã nhân đôi)
 const MACHINE_NAMES = ['Chưa có máy', 'Máy espresso cơ bản', 'Máy espresso chuyên nghiệp', 'Máy espresso cao cấp'];
@@ -844,25 +848,24 @@ const SPOTS = [-5.2, -3.2, -1.2].map(x => ({x: x - SH, c: null}));
 const SHOP = {
   tables: [
     {id:'mini', n:'Bàn gỗ nhỏ', d:'Bàn gỗ vuông nhỏ gọn, giá mềm cho quán mới mở.', price:500000, lvl:1, tip:0, ic:'mini'},
-    {id:'basic', n:'Bàn tròn mặt kính', d:'Mặt kính trong suốt, chân inox thanh lịch.', price:800000, lvl:3, tip:.03, ic:'round'},
-    {id:'round', n:'Bàn tròn mặt đá', d:'Bàn đẹp hơn, khách dễ tip hơn.', price:1300000, lvl:5, tip:.06, ic:'round'},
-    {id:'gr4',   n:'Bộ bàn tròn 4 ghế', d:'Bàn tròn trắng, bốn ghế khung đen mặt gỗ, hợp sân vườn hiện đại.', price:1600000, lvl:7, tip:.09, ic:'round'},
-    {id:'pari', n:'Bàn bistro kiểu Pháp', d:'Bàn tròn mặt đá trắng viền đồng, chân gang đen, hai ghế bentwood mặt mây đan.', price:1000000, lvl:4, tip:.05, ic:'round'},
-    {id:'long8', n:'Bàn đá dài', d:'Mặt đá trắng vân mây, chân đồng, sáu ghế bọc vải sang trọng.', price:3800000, lvl:12, tip:.2, ic:'vip'},
-    {id:'sofa',  n:'Bộ sofa thư giãn', d:'Ghế bành êm, khách thoải mái và tip nhiều hơn.', price:2400000, lvl:7, tip:.12, ic:'sofa'},
-    {id:'gumb',  n:'Bộ bàn ghế có dù', d:'Bàn gỗ tròn kèm dù che nắng, hai ghế gỗ khung đen.', price:2600000, lvl:9, tip:.13, ic:'sofa'},
-    {id:'gsofa', n:'Sofa mây & bàn thấp', d:'Hai sofa mây nệm kem quanh bàn trà tròn thấp, ngồi chill giữa vườn.', price:3000000, lvl:9, tip:.15, ic:'sofa'},
-    {id:'glounge', n:'Bộ sofa ngoài trời', d:'Hai sofa đệm xám quanh bàn trà thấp, ngồi lâu rất thư giãn.', price:3400000, lvl:10, tip:.16, ic:'sofa'},
-    {id:'vip',   n:'Bàn đá cẩm thạch', d:'Mặt đá sang trọng, chân mạ vàng, ghế bành.', price:4000000, lvl:9, tip:.18, ic:'vip'}
+    {id:'basic', n:'Bàn tròn mặt kính', d:'Mặt kính trong suốt, chân inox thanh lịch.', price:800000, lvl:3, tip:.005, ic:'round'},
+    {id:'gr4',   n:'Bộ bàn tròn 4 ghế', d:'Bàn tròn trắng, bốn ghế khung đen mặt gỗ, hợp sân vườn hiện đại.', price:1600000, lvl:7, tip:.015, ic:'round'},
+    {id:'pari', n:'Bàn bistro kiểu Pháp', d:'Bàn tròn mặt đá trắng viền đồng, chân gang đen, hai ghế bentwood gỗ sáng, đệm ngồi êm.', price:1200000, lvl:4, tip:.01, ic:'round'},
+    {id:'long8', n:'Bàn đá dài', d:'Mặt đá trắng vân mây, chân đồng, sáu ghế bọc vải sang trọng.', price:4000000, lvl:12, tip:.045, ic:'vip'},
+    {id:'sofa',  n:'Bộ sofa thư giãn', d:'Ghế bành êm, khách thoải mái và tip nhiều hơn.', price:2400000, lvl:7, tip:.02, ic:'sofa'},
+    {id:'gumb',  n:'Bộ bàn ghế có dù', d:'Bàn gỗ tròn kèm dù che nắng, hai ghế gỗ khung đen.', price:2600000, lvl:9, tip:.025, ic:'sofa'},
+    {id:'gsofa', n:'Sofa mây & bàn thấp', d:'Hai sofa mây nệm kem quanh bàn trà tròn thấp, ngồi chill giữa vườn.', price:3000000, lvl:9, tip:.03, ic:'sofa'},
+    {id:'glounge', n:'Bộ sofa ngoài trời', d:'Hai sofa đệm xám quanh bàn trà thấp, ngồi lâu rất thư giãn.', price:3400000, lvl:10, tip:.04, ic:'sofa'},
+    {id:'vip',   n:'Bàn đá cẩm thạch', d:'Mặt đá sang trọng, chân mạ vàng, ghế bành.', price:3800000, lvl:9, tip:.035, ic:'vip'}
   ],
   machines: [
     {id:'m1', n:'Máy espresso cơ bản', d:'Mở khóa Espresso, Americano.', price:5000000, lvl:3, ic:'machine', need:0},
-    {id:'m2', n:'Máy espresso chuyên nghiệp', d:'Có vòi hấp sữa: hấp sữa nóng và đánh bọt sữa mất 2 giây mỗi lần. Mở khóa Latte, Cappuccino, Latte caramel, Affogato.', price:10000000, lvl:7, ic:'machine', need:1},
-    {id:'m3', n:'Máy espresso cao cấp', d:'Hấp sữa nóng và đánh bọt sữa nhanh gấp đôi (giảm một nửa thời gian). Mở khóa Mocha, Macchiato, Phindi Hạnh nhân, Frappuccino.', price:20000000, lvl:12, ic:'machine', need:2},
-    {id:'phinUp', n:'Bộ phin inox cao cấp', d:'Phin nhỏ giọt nhanh hơn (2,5s xuống 1,5s).', price:1200000, lvl:2, ic:'phin', up:true},
+    {id:'m2', n:'Máy espresso chuyên nghiệp', d:'Có vòi hấp sữa: hấp sữa nóng và đánh bọt sữa mất 2 giây mỗi lần. Mở khóa Latte, Macchiato, Cappuccino, Mocha, Latte caramel, Affogato.', price:10000000, lvl:5, ic:'machine', need:1},
+    {id:'m3', n:'Máy espresso cao cấp', d:'Hấp sữa nóng và đánh bọt sữa nhanh gấp đôi (giảm một nửa thời gian). Mở khóa Phindi Hạnh nhân, Socola đá xay, Frappuccino.', price:20000000, lvl:7, ic:'machine', need:2},
+    {id:'phinUp', n:'Bộ phin inox cao cấp', d:'Phin nhỏ giọt nhanh hơn (2,5s xuống 1,5s).', price:1200000, lvl:3, ic:'phin', up:true},
     {id:'fridge', n:'Tủ lạnh', d:'Trang bị không thể thiếu để bảo quản sữa và kem.', price:4500000, lvl:1, ic:'fridge', up:true},
-    {id:'pastry', n:'Tủ bánh ngọt', d:'Tủ bánh dùng để trưng bày và bán bánh ngọt', price:3200000, lvl:5, ic:'cake', up:true},
-    {id:'grinder', n:'Máy xay cà phê tự động', d:'Shot espresso nhanh gấp đôi. Cần có máy espresso.', price:2500000, lvl:3, ic:'grinder', up:true, needM:1}
+    {id:'pastry', n:'Tủ bánh ngọt', d:'Tủ bánh dùng để trưng bày và bán bánh ngọt', price:3200000, lvl:7, ic:'cake', up:true},
+    {id:'grinder', n:'Máy xay cà phê tự động', d:'Shot espresso nhanh gấp đôi. Cần có máy espresso.', price:2500000, lvl:5, ic:'grinder', up:true, needM:1}
   ],
   decor: [
     {id:'rug',     n:'Thảm lối vào', d:'Thảm trải lối đi vào quán. Tùy chọn màu và họa tiết.', price:1000000, lvl:1, appeal:1.5, fameV:.4, tipV:1.2, ic:'rug'},
@@ -1137,10 +1140,10 @@ function staffNote(by, stars) {   // chỉ nhận xét chung về cách phục v
 }
 const PRESETS = [
   {n:'Phong cách ấm áp', tone:'Tone nâu ấm áp', wall:'#e8d5b7', floor:'#9c6b43', counter:'#6b4430', sign:'#2f5d50', signText:'#fff3d6', awning:'#c2553b', table:'#a97b50', chair:'#3b6a73'},
-  {n:'Phong cách nhẹ nhàng', tone:'Tone hồng dịu, đậm hơn', wall:'#e3bcbc', floor:'#c19c86', counter:'#8c4457', sign:'#b94f6b', signText:'#fff2ea', awning:'#c9596f', table:'#e2c6b4', chair:'#a95269'},
+  {n:'Phong cách nhẹ nhàng', tone:'Tone hồng dịu nhẹ', wall:'#e3bcbc', floor:'#c19c86', counter:'#8c4457', sign:'#b94f6b', signText:'#fff2ea', awning:'#c9596f', table:'#e2c6b4', chair:'#a95269'},
+  {n:'Phong cách thư giãn', tone:'Tone xanh hài hòa', wall:'#94ad80', floor:'#b89a72', counter:'#35513f', sign:'#274236', signText:'#f2ead2', awning:'#5b8a63', table:'#c9a779', chair:'#4a6b52'},
   {n:'Phong cách hiện đại', tone:'Tone beige hiện đại', wall:'#efe6d8', floor:'#c8b49a', counter:'#4a4038', sign:'#3a332d', signText:'#f3e9d6', awning:'#b08d62', table:'#d8c7ad', chair:'#5b5148'},
-  {n:'Phong cách tối giản', tone:'Tone xám trung tính', wall:'#d9d9d6', floor:'#6f6a64', counter:'#2b2b2e', sign:'#1d1d20', signText:'#f5f5f2', awning:'#444449', table:'#e6e2dc', chair:'#2f2f33'},
-  {n:'Phong cách tự nhiên', tone:'Tone xanh rêu', wall:'#cfdcc4', floor:'#b89a72', counter:'#35513f', sign:'#274236', signText:'#f2ead2', awning:'#5b8a63', table:'#c9a779', chair:'#4a6b52'}
+  {n:'Phong cách tối giản', tone:'Tone xám trung tính', wall:'#d9d9d6', floor:'#6f6a64', counter:'#2b2b2e', sign:'#1d1d20', signText:'#f5f5f2', awning:'#444449', table:'#e6e2dc', chair:'#2f2f33'}
 ];
 const COLOR_LABELS = {wall:'Màu tường', floor:'Màu sàn', counter:'Màu quầy', sign:'Nền bảng hiệu', signText:'Chữ bảng hiệu', awning:'Mái hiên', table:'Màu bàn', chair:'Màu ghế'};
 
@@ -1149,7 +1152,7 @@ const SAVE_KEY = 'cafe-sim-3d-v1', SLOT_N = 3, slotKey = i => 'cafe-sim-3d-slot'
 function newState(name, colors) {
   return {name, colors:Object.assign({}, colors), deco:{}, decorOff:[], rugs:{}, money:50000000, setup:false, paid:false, served:0, day:1, t:0,
     tables:new Array(SLOTS.length).fill(null), tableStore:[], fridge:false, pastry:false, lot:1, decor:[], machines:0, phinUp:false, grinder:false,
-    repAdj:0, barista:{name:'Barista', gender:'f', hairStyle:'ponytail', hair:'#2a1c14', skin:'#e0b48a', age:25, height:165, spd:1, brew:1}, reviews:[], rSum:0, rCount:0, staff:[], baristas:[], expand:0, fameMax:0, dayStats:{rev:0, cost:0, served:0, angry:0}};
+    repAdj:0, barista:{name:'Barista', gender:'f', hairStyle:'ponytail', apron:'#7a4a2e', hair:'#2a1c14', skin:'#e0b48a', age:25, height:165, spd:1, brew:1}, reviews:[], rSum:0, rCount:0, staff:[], baristas:[], expand:0, fameMax:0, dayStats:{rev:0, cost:0, served:0, angry:0}};
 }
 let S = newState('Cà Phê Phố', PRESETS[0]);
 function save() { if (S.setup) return; try { const o = dayPending ? Object.assign({}, S, {day:S.day + 1, t:0, dayStats:{rev:0, cost:0, served:0, angry:0}}) : S; o.slotSaved = Date.now(); localStorage.setItem(slotKey(curSlot), JSON.stringify(o)); } catch (e) {} }
@@ -1189,10 +1192,12 @@ function trackFame() {
   const r = reputation();
   if (r > (S.fameMax || 0)) { const b = priceBonus(); S.fameMax = r; if (priceBonus() > b) toast(`Quán đạt độ nổi tiếng ${FAME_MS.filter(m => r >= m).pop()}! Giá bán mọi món tăng thêm 5.000 đ.`); }
 }
-function tipChance(type, dine) {
-  const tb = (SHOP.tables.find(x => x.id === type) || {tip:0}).tip;
-  return clamp(.046 + level() * .004 + tipAppeal() / 100 + S.machines * .02 + (S.phinUp ? .03 : 0) + (S.grinder ? .03 : 0) + S.staff.length * .01 + S.baristas.length * .04 + S.expand * .02 + tb + (dine && shown('ac') ? .10 : 0) + (S.rCount ? (ratingAvg() - 3.5) * .02 : 0), .05, .75);
+const tableTipSum = () => S.tables.reduce((a, t) => { if (!t) return a; const it = SHOP.tables.find(x => x.id === t.type); return a + (it ? it.tip : 0); }, 0);
+function tipRaw(type, dine) {
+  return Math.max(.05, .046 + level() * .004 + tipAppeal() / 100 + S.machines * .02 + (S.phinUp ? .03 : 0) + (S.grinder ? .03 : 0) + S.staff.length * .01 + S.baristas.length * .05 + S.expand * .02 + tableTipSum() + (dine && shown('ac') ? .10 : 0) + (S.rCount ? (ratingAvg() - 3.5) * .02 : 0));
 }
+const tipChance = (type, dine) => Math.min(1, tipRaw(type, dine));
+const tipExtra = (type, dine) => Math.max(0, tipRaw(type, dine) - 1);
 
 /* ================= CẢNH 3D ================= */
 const canvas = $('#c');
@@ -1378,13 +1383,13 @@ box(room, .3, 5, 10, wallMat, -7.15 - SH, 2.5, 0);
   box(fg, IN, .12, .3, bk, cx, .06, 0); box(fg, IN, .12, .3, bk, cx, 4.94, 0); [XL + .15, XR - .15].forEach(x => box(fg, .3, 5, .3, bk, x, 2.5, 0));
   for (let k = 1; k < 8; k++) box(fg, .09, 4.76, .09, bk, XL + .3 + k * IN / 8, 2.5, 0);
   fg.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } }); fg.position.z = 5.15; room.add(fg); frontWall = fg; }
-box(room, .3, 5, 6.3, wallMat, 7.15, 2.5, -1.85).castShadow = false;
-box(room, .3, 5, 1.3, wallMat, 7.15, 2.5, 4.35).castShadow = false;
-box(room, .3, 2.4, 2.4, wallMat, 7.15, 3.8, 2.5).castShadow = false;
+box(room, .3, 5, 6.5, wallMat, 7.15, 2.5, -1.75).castShadow = false;
+box(room, .3, 5, 1.5, wallMat, 7.15, 2.5, 4.25).castShadow = false;
+box(room, .3, 2.4, 2.0, wallMat, 7.15, 3.8, 2.5).castShadow = false;
 box(room, .32, .3, 10, M('#5a4636'), -7.1 - SH, .15, 0);       // len tường
 box(room, 14 + SH, .3, .32, M('#5a4636'), -SH / 2, .15, -5.0);
 // khung cửa và mái hiên
-box(room, .2, 2.6, .16, M('#3a2a20'), 7.2, 1.3, 1.3); box(room, .2, 2.6, .16, M('#3a2a20'), 7.2, 1.3, 3.7);
+box(room, .2, 2.6, .16, M('#3a2a20'), 7.2, 1.3, 1.5); box(room, .2, 2.6, .16, M('#3a2a20'), 7.2, 1.3, 3.5);
 for (let i = 0; i < 6; i++) {
   const st = box(room, 1.7, .12, .4, i % 2 ? creamMat : awnMat, 7.9, 2.95 - i * .0, 1.3 + i * .4 + .2);
   st.rotation.z = -.28;
@@ -1696,8 +1701,8 @@ function makePerson(o) {
   const capG = (rad, thS, thL, phS, phL) => new THREE.SphereGeometry(rad, 26, 16, phS, phL, thS, thL);
   const hairBuild = (H, P) => {
   const hm = (geo, x, y, z, rx) => { const m = new THREE.Mesh(geo, hair); m.position.set(x, y, z); if (rx) m.rotation.x = rx; m.castShadow = true; P.add(m); return m; };
-  let hs = hs0; if (H && (hs === 'spiky' || hs === 'bun' || hs === 'curly')) hs = 'short';
-  const lowSide = hs === 'bob' ? .8 : (hs === 'long' || hs === 'bangs' || hs === 'braid' || hs === 'ponytail') ? .66 : .56;
+  let hs = hs0; if (H && (hs === 'spiky' || hs === 'bun' || hs === 'curly' || hs === 'quiff' || hs === 'undercut')) hs = 'short';
+  const lowSide = hs === 'crew' ? .44 : hs === 'undercut' ? .47 : hs === 'quiff' ? .5 : hs === 'bob' ? .8 : (hs === 'long' || hs === 'bangs' || hs === 'braid' || hs === 'ponytail') ? .66 : .56;
   if (!H) hm(capG(.236, 0, Math.PI * .4, 0, Math.PI * 2), 0, 1.622, -.012, -.26);                    // đỉnh đầu (ẩn khi đội mũ)
   hm(capG(.238, H ? Math.PI * .5 : 0, Math.PI * lowSide - (H ? Math.PI * .5 : 0), Math.PI / 2 + .95, Math.PI * 2 - 1.9), 0, 1.622, -.012, -.1);   // hai bên và gáy
   const ell = (r, x, y, z, sx, sy, sz) => { const m = sph(P, r, hair, x, y, z); m.scale.set(sx, sy, sz); return m; };
@@ -1707,6 +1712,8 @@ function makePerson(o) {
   if (hs === 'bob') ell(.25, 0, 1.55, -.04, 1, .78, 1);
   if (hs === 'braid') { ell(.1, 0, 1.5, -.2, 1, 1.2, .8); [1.36, 1.22, 1.08, .95].forEach((y, i) => ell(.065 - i * .008, 0, y, -.24, 1, 1.25, 1)); }
   if (!H) {
+    if (hs === 'undercut') { ell(.17, 0, 1.805, -.01, 1.12, .5, 1.3); ell(.12, 0, 1.79, .1, 1.2, .45, .8); }
+    if (hs === 'quiff') { const q1 = ell(.15, 0, 1.84, .1, 1.18, .72, 1); q1.rotation.x = -.45; ell(.17, 0, 1.79, -.03, 1.1, .5, 1.2); }
     if (hs === 'sidepart') { const fr = ell(.13, .07, 1.79, .1, 1.25, .5, .85); fr.rotation.z = -.35; }
     if (hs === 'bangs') ell(.19, 0, 1.775, .1, 1.15, .45, .8);
     if (hs === 'bob') ell(.2, 0, 1.78, .1, 1.1, .45, .8);
@@ -1716,8 +1723,13 @@ function makePerson(o) {
   if (hs === 'curly') [[-.19, 1.76, 0], [.19, 1.76, 0], [0, 1.9, .02], [-.14, 1.7, -.15], [.14, 1.7, -.15], [0, 1.77, -.2], [-.23, 1.62, -.04], [.23, 1.62, -.04], [-.1, 1.86, .1], [.1, 1.86, .1]].forEach(([x, y, z]) => sph(P, .115, hair, x, y, z));
   if (hs === 'spiky' || hs === 'bun' || hs === 'ponytail') [-.215, .215].forEach(x => { const e = sph(P, .04, skin, x, 1.62, 0); e.scale.set(.5, 1, .8); });
   };
-  let hNo = null, hYes = null;
-  if (hat) { hNo = new THREE.Group(); hYes = new THREE.Group(); hh.add(hNo); hh.add(hYes); hairBuild(false, hNo); hairBuild(true, hYes); } else hairBuild(false, hh);
+  let hNo = null, hYes = null, P0apLow = null;
+  if (hat) { hNo = new THREE.Group(); hYes = new THREE.Group(); hh.add(hNo); hh.add(hYes); hairBuild(false, hNo); hairBuild(true, hYes);
+    try {   // đội mũ: chỉ giữ phần tóc từ vành mũ trở xuống, cắt phẳng mọi đỉnh tóc nằm trên vành
+      const yMax = {cap:1.64, sunhat:1.7, beanie:1.62, nonla:1.64}[acc] || 1.64;
+      hYes.children.slice().forEach(m => { if (!m.isMesh) return; m.updateMatrix(); const gg = m.geometry.clone(); gg.applyMatrix4(m.matrix); const ps = gg.attributes.position; for (let k = 0; k < ps.count; k++) if (ps.getY(k) > yMax) ps.setY(k, yMax); ps.needsUpdate = true; gg.computeVertexNormals(); m.geometry = gg; m.position.set(0, 0, 0); m.rotation.set(0, 0, 0); m.scale.set(1, 1, 1); m.updateMatrix(); });
+    } catch (e) {}
+  } else hairBuild(false, hh);
   [-.08, .08].forEach(x => decal(new THREE.PlaneGeometry(.078, .015), hair, x, 1.705, -Math.sign(x) * .14)); sph(hh, .028, skin, 0, 1.6, .212);
   const lip = o.smile ? decal(new THREE.RingGeometry(.022, .033, 18, 1, Math.PI * 1.1, Math.PI * .8), '#9a3a46', 0, 1.572) : decal(new THREE.CircleGeometry(.03, 16), F ? '#c9506a' : '#8a5040', 0, 1.545); lip.scale.set(o.smile ? 1.7 : 1.5, o.smile ? 1 : .45, 1);
   if (o.beard && !F) { const bd = sph(hh, .13, hair, 0, 1.52, .09); bd.scale.set(1, .6, .75); }
@@ -1747,27 +1759,36 @@ function makePerson(o) {
     const rg = new THREE.Mesh(new THREE.TorusGeometry(.3, .008, 6, 30), M('#b89a52')); rg.rotation.x = Math.PI / 2; rg.position.set(0, 1.735, 0); HG.add(rg);
     [-1, 1].forEach(sx => { const st = cyl(HG, .006, .006, .26, M('#c0392b'), sx * .21, 1.52, .07, 6); st.rotation.z = sx * .15; });
   }
-  if (o.apron) {   // tạp dề bo sát thân: 1 lớp mỏng ôm theo thân, viền họa tiết vẽ 2D trên texture, dây qua vai
-    const am2 = M(o.apron, {roughness:.8}); am2.side = THREE.DoubleSide; const OF = .014, ZS = .7, Y0 = .84, YH = .46, NP = 10;
-    const rAt = y => { let r = prof[1][0]; for (let k = 0; k < prof.length - 1; k++) if (y >= prof[k][1] && y <= prof[k + 1][1]) { const u = (y - prof[k][1]) / (prof[k + 1][1] - prof[k][1]); r = prof[k][0] + (prof[k + 1][0] - prof[k][0]) * u; } return r; };
-    const ap = []; for (let j = 0; j < NP; j++) { const y = Y0 + YH * j / (NP - 1); ap.push(new THREE.Vector2(rAt(y) + OF, y)); }
-    const PH = 1.55, W = 512, H = 256, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const q = cv.getContext('2d');
-    const X = a => (a + PH) / (2 * PH) * W, Yc = y => (1 - (y - Y0) / YH) * H, trim = o.apronTrim || '#f1e4cc';
-    const shape = () => { q.beginPath(); q.moveTo(X(-.4), Yc(1.3)); q.lineTo(X(.4), Yc(1.3)); q.bezierCurveTo(X(.42), Yc(1.18), X(.5), Yc(1.1), X(.62), Yc(1.05)); q.lineTo(X(1.12), Yc(.94)); q.lineTo(X(1.2), Yc(.84)); q.lineTo(X(-1.2), Yc(.84)); q.lineTo(X(-1.12), Yc(.94)); q.lineTo(X(-.62), Yc(1.05)); q.bezierCurveTo(X(-.5), Yc(1.1), X(-.42), Yc(1.18), X(-.4), Yc(1.3)); q.closePath(); };
-    q.clearRect(0, 0, W, H); shape(); q.fillStyle = o.apron; q.fill();
-    q.save(); shape(); q.clip(); q.strokeStyle = trim; q.lineWidth = 12; shape(); q.stroke(); q.lineWidth = 2; q.setLineDash([7, 5]); q.translate(0, 0);
-    q.beginPath(); q.moveTo(X(-.34), Yc(1.28)); q.lineTo(X(.34), Yc(1.28)); q.bezierCurveTo(X(.37), Yc(1.18), X(.45), Yc(1.09), X(.58), Yc(1.03)); q.lineTo(X(1.08), Yc(.92)); q.lineTo(X(1.14), Yc(.87)); q.lineTo(X(-1.14), Yc(.87)); q.lineTo(X(-1.08), Yc(.92)); q.lineTo(X(-.58), Yc(1.03)); q.bezierCurveTo(X(-.45), Yc(1.09), X(-.37), Yc(1.18), X(-.34), Yc(1.28)); q.stroke(); q.restore();
-    q.strokeStyle = trim; q.lineWidth = 5; q.beginPath(); q.moveTo(X(-1.12), Yc(.99)); q.lineTo(X(1.12), Yc(.99)); q.stroke();   // dải eo
-    q.lineWidth = 4; q.strokeRect(X(-.3), Yc(.97), X(.3) - X(-.3), Yc(.88) - Yc(.97)); q.setLineDash([5, 4]); q.lineWidth = 1.5; q.strokeRect(X(-.27), Yc(.955), X(.27) - X(-.27), Yc(.895) - Yc(.955));   // túi
-    q.setLineDash([]); q.fillStyle = trim; [-1, 1].forEach(sx => { q.beginPath(); q.arc(X(sx * .13), Yc(1.18), 5, 0, 7); q.fill(); });
-    const tx = new THREE.CanvasTexture(cv); tx.anisotropy = 4; const tmat = new THREE.MeshStandardMaterial({map:tx, roughness:.85, transparent:true, alphaTest:.45}); tmat.side = THREE.DoubleSide; tmat.polygonOffset = true; tmat.polygonOffsetFactor = -2; tmat.polygonOffsetUnits = -2;
-    const aprn = new THREE.Mesh(new THREE.LatheGeometry(ap, 40, -PH, 2 * PH), tmat); aprn.scale.set(1.0, 1, ZS); root.add(aprn);
-    [-1, 1].forEach(sx => {   // dây qua vai ôm sát vai, vòng ra sau
-      const zf = Math.cos(.4) * (rAt(1.3) + OF) * ZS, sh = [new THREE.Vector3(sx * .12, 1.3, zf), new THREE.Vector3(sx * .15, 1.42, .03), new THREE.Vector3(sx * .12, 1.3, -(rAt(1.3)) * ZS - .012)];
-      add(root, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sh), 12, .012, 5), am2, 0, 0, 0); });
-    const wr = rAt(.98) + OF + .006, wt = new THREE.Mesh(new THREE.TorusGeometry(wr, .011, 6, 28), am2); wt.rotation.x = Math.PI / 2; wt.position.y = .99; wt.scale.set(1, ZS, 1); root.add(wt);
-    [-1, 1].forEach(sx => { const bw = box(root, .045, .11, .016, am2, sx * .045, .93, -wr * ZS - .004); bw.rotation.z = sx * .5; });
-  }
+  if (o.apron) try {   // tạp dề yếm dạng lưới 3D uốn theo thân: yếm ngực rộng, thân dưới thả thẳng; dây vai chéo chữ X và dây eo bản to dẹt nối liền
+    const am2 = M(o.apron, {roughness:.82}); am2.side = THREE.DoubleSide; am2.polygonOffset = true; am2.polygonOffsetFactor = -2; am2.polygonOffsetUnits = -2;
+    const OF = .016, Y0 = .5, YT = 1.3, YM = .84, ZB = .7, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+    const rAt = y => { if (y <= .9) return prof[2][0]; let r = prof[2][0]; for (let k = 2; k < prof.length - 1; k++) if (y >= prof[k][1] && y <= prof[k + 1][1]) { const u = (y - prof[k][1]) / (prof[k + 1][1] - prof[k][1]); r = prof[k][0] + (prof[k + 1][0] - prof[k][0]) * u; } return r; };
+    const zs = y => ZB + Math.max(0, Math.min(.58, 1.0 - y)) * .4;
+    const AH = [[1.3, .74], [1.2, .78], [1.12, .88], [1.05, 1.0], [1.0, 1.15], [.92, 1.27], [.5, 1.3]];
+    const halfA = y => { for (let k = 0; k < AH.length - 1; k++) if (y <= AH[k][0] && y >= AH[k + 1][0]) { const u = (AH[k][0] - y) / (AH[k][0] - AH[k + 1][0]); return AH[k][1] + (AH[k + 1][1] - AH[k][1]) * u; } return AH[AH.length - 1][1]; };
+    const sf = (a, y, off) => { const r = rAt(y) + OF + (off || 0); return V3(r * Math.sin(a), y, r * zs(y) * Math.cos(a)); };
+    const xz = (x, y, sg, off) => { const r = rAt(y) + OF + (off || 0); return V3(x, y, sg * zs(y) * Math.sqrt(Math.max(.0004, r * r - x * x))); };
+    const mesh = (geo, parent) => { const m = new THREE.Mesh(geo, am2); m.castShadow = true; (parent || root).add(m); return m; };
+    const panel = (ya, yb, n, parent) => { const Pp = [], Ii = [], mc = 16;
+      for (let j = 0; j < n; j++) { const y = ya + (yb - ya) * j / (n - 1), A = halfA(y); for (let k = 0; k <= mc; k++) { const p = sf(-A + 2 * A * k / mc, y); Pp.push(p.x, p.y, p.z); } }
+      for (let j = 0; j < n - 1; j++) for (let k = 0; k < mc; k++) { const a = j * (mc + 1) + k, b = a + 1, c = a + mc + 1, d = c + 1; Ii.push(a, c, b, b, c, d); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3)); g.setIndex(Ii); g.computeVertexNormals(); return mesh(g, parent); };
+    const apLo = new THREE.Group(); root.add(apLo);
+    panel(YM, YT, 14); panel(Y0, YM, 8, apLo);
+    const ribbon = (pts, ds, w) => { const Pp = [], Ii = [], n = pts.length;
+      pts.forEach((p, i) => { const d = ds[i]; Pp.push(p.x + d.x * w / 2, p.y + d.y * w / 2, p.z + d.z * w / 2, p.x - d.x * w / 2, p.y - d.y * w / 2, p.z - d.z * w / 2); });
+      for (let i = 0; i < n - 1; i++) { const a = 2 * i, b = a + 1, c = a + 2, d = a + 3; Ii.push(a, b, c, b, d, c); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3)); g.setIndex(Ii); g.computeVertexNormals(); return mesh(g); };
+    { const pts = [], ds = []; for (let i = 0; i <= 48; i++) { pts.push(sf(i / 48 * Math.PI * 2, 1.0, .008)); ds.push(V3(0, 1, 0)); } ribbon(pts, ds, .075); }   // dây eo bản to quấn quanh thân
+    [-1, 1].forEach(sx => {
+      const cu = new THREE.CatmullRomCurve3([xz(sx * .19, 1.3, 1, .012), xz(sx * .19, 1.37, 1, .012), V3(sx * .175, 1.432, 0), xz(sx * .14, 1.37, -1, .012), xz(sx * .12, 1.3, -1, .012), xz(0, 1.16, -1, .014), xz(-sx * .2, 1.0, -1, .014)]);
+      const N = 34, pts = cu.getPoints(N), ds = pts.map((p, i) => { const t = cu.getTangent(Math.min(1, i / N)), r = rAt(p.y) + OF, nn = V3(p.x, Math.max(0, (p.y - 1.37) * 10) * r, p.z / (zs(p.y) * zs(p.y))).normalize(); return new THREE.Vector3().crossVectors(t, nn).normalize(); });
+      ribbon(pts, ds, .05); });
+    const bzz = -(rAt(1.0) + OF + .02) * ZB;
+    [-1, 1].forEach(sx => { const bw = box(root, .05, .1, .014, am2, sx * .05, 1.0, bzz); bw.rotation.z = sx * .5; const tl = box(apLo, .04, .26, .01, am2, sx * .05, .84, bzz - .008); tl.rotation.z = sx * .1; });
+    const py = .68, pr = rAt(py) + OF; box(apLo, .22, .13, .012, am2, 0, py, pr * zs(py) + .008);   // túi trước
+    P0apLow = apLo;
+  } catch (e) {}
   if (o.cap) cyl(hh, .24, .24, .08, M(o.cap), 0, 1.84, 0);
   if (o.helmet) { const hm2 = sph(hh, .27, M(o.helmet, {roughness:.4}), 0, 1.68, 0); hm2.scale.set(1, .85, 1.05); box(hh, .34, .1, .08, M('#1a1a1e'), 0, 1.62, .24); }
   if (o.backpack) { box(root, .56, .56, .36, M(o.backpack), 0, 1.15, -.36); box(root, .58, .08, .38, M('#ffffff'), 0, 1.2, -.36); }
@@ -1789,7 +1810,7 @@ function makePerson(o) {
     for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2, pt = sph(fg, .026, fm, Math.cos(a) * .03, Math.sin(a) * .03, 0); pt.scale.set(1, 1, .6); }
     sph(fg, .02, M('#ffd24a', {roughness:.6}), 0, 0, .01);
     const vx = .26, vy = .07, vz = .1, vl = Math.hypot(vx, vy, vz); fg.scale.setScalar(1.25);
-    fg.position.set(vx / vl * .3, 1.622 + vy / vl * .3, vz / vl * .3); fg.rotation.order = 'YXZ'; fg.rotation.y = Math.atan2(vx, vz); fg.rotation.x = -Math.asin(vy / vl); hh.add(fg);
+    fg.position.set(vx / vl * .232, 1.622 + vy / vl * .232, vz / vl * .232); fg.rotation.order = 'YXZ'; fg.rotation.y = Math.atan2(vx, vz); fg.rotation.x = -Math.asin(vy / vl); hh.add(fg);
   }
   if (o.scale) g.scale.setScalar(o.scale);
   /* tay: gắn liền thân ở vai, tay áo - cẳng tay - bàn tay; tâm xoay giữa (giữ API cũ) */
@@ -1797,10 +1818,10 @@ function makePerson(o) {
     const a = new THREE.Group(); a.position.set(s * (F ? .3 : .325), 1.12, 0); root.add(a);
     cyl(a, .066, .06, .3, shirt, 0, .1, 0, 14); sph(a, .066, shirt, 0, .25, 0);
     const el = new THREE.Group(); el.position.set(0, -.05, 0); el.rotation.x = -.14; a.add(el);   // khuỷu tay
-    sph(el, .06, shirt, 0, 0, 0); cyl(el, .054, .046, .22, skin, 0, -.12, 0, 12); sph(el, .047, skin, 0, -.235, 0); sph(el, .052, skin, 0, -.27, 0);
+    sph(el, .06, shirt, 0, 0, 0); { const aoS = !!(o.aodai && F); cyl(el, aoS ? .06 : .054, aoS ? .054 : .046, .23, aoS ? shirt : skin, 0, -.12, 0, 12); } sph(el, .047, skin, 0, -.235, 0); sph(el, .052, skin, 0, -.27, 0);
     a.userData.o0 = a.position.clone(); a.userData.el = el; return a;
   });
-  const P = {g, root, legs, sit, arms, legL:LL.hip, legR:LR.hip, kneeL:LL.knee, kneeR:LR.knee, head, hasHat:hat, setHat:on => { if (!hat) return; hNo.visible = !on; hYes.visible = on; HG.visible = on; }};
+  const P = {apLow:P0apLow, g, root, legs, sit, arms, legL:LL.hip, legR:LR.hip, kneeL:LL.knee, kneeR:LR.knee, head, hasHat:hat, setHat:on => { if (!hat) return; hNo.visible = !on; hYes.visible = on; HG.visible = on; }};
   gearBody(P, o, prof, !!o.helmet); return P;
 }
 /* túi đeo chéo, túi xách cầm tay, áo mưa */
@@ -1846,8 +1867,8 @@ function gearBody(P, o, prof, helmet) {
     root.add(rc); P.rainG = rc;
   }
 }
-function standPose(p) { p.root.position.y = 0; p.legs.visible = true; p.sit.visible = false; }
-function sitPose(p) { p.root.position.y = -.3; p.legs.visible = false; p.sit.visible = true; }
+function standPose(p) { if (p.apLow) p.apLow.visible = true; p.root.position.y = 0; p.legs.visible = true; p.sit.visible = false; }
+function sitPose(p) { if (p.apLow) p.apLow.visible = false; p.root.position.y = -.3; p.legs.visible = false; p.sit.visible = true; }
 
 function makeBike(color) {
   const g = new THREE.Group(), body = M(color);
@@ -2124,7 +2145,7 @@ stationRing.rotation.x = -Math.PI / 2; stationRing.position.set(BASE_HOME.x, .03
 function buildBarista() {
   if (barista) { barista.root.remove(handCup); scene.remove(barista.g); }
   const b = S.barista;
-  barista = makePerson({skin:b.skin, shirt:'#f2efe8', pants:'#2d2d33', hair:b.hair, hairStyle:b.hairStyle, apron:'#7a4a2e', scale:b.height / 170, smile:true, xs:b.xs || {}, accCol:'#c0392b', fCol:'#ff9ab8'});
+  barista = makePerson({skin:b.skin, shirt:'#f2efe8', pants:'#2d2d33', hair:b.hair, hairStyle:b.hairStyle, apron:b.apron !== undefined ? b.apron : '#7a4a2e', scale:b.height / 170, smile:true, xs:b.xs || {}, accCol:'#c0392b', fCol:'#ff9ab8'});
   barista.g.position.copy(BASE_HOME); scene.add(barista.g); barista.root.add(handCup);
   ba.p = barista; ba.speed = baristaSpeed(b) * .9; ba.path = []; ba.cb = null; ba.wait = 0; ba.busy = false;
 }
@@ -2143,9 +2164,9 @@ const glassTblMat = M('#cfe8ee', {transparent:true, opacity:.5, roughness:.08, m
 /* ----- các kiểu bàn ghế mới: toạ độ ghế theo hệ của bàn [x, z, hướng ghế quay về bàn] ----- */
 const TBL_SEATS = {
   long8:  [[-.8, -.78, 0], [-.8, .78, Math.PI], [0, -.78, 0], [0, .78, Math.PI], [.8, -.78, 0], [.8, .78, Math.PI]],
-  pari:   [[0, -.62, 0], [0, .62, Math.PI]]
+  pari:   [[0, -.85, 0], [0, .85, Math.PI]]
 };
-const TB_DIM = {long8:[3.2, 1.9], pari:[1.7, 1.7]};
+const TB_DIM = {long8:[3.2, 1.9], pari:[1.9, 1.9]};
 const TB_CUPY = {long8:.8, pari:.76};
 const tblDim = (type, rot) => { const d = TB_DIM[type] || [1.9, 1.9]; return rot ? [d[1], d[0]] : d; };
 let _tm = null;
@@ -2175,9 +2196,19 @@ function styChair(g, x, z, ry, sty) {
   } else if (sty === 'steel') {
     box(c, .4, .03, .4, T.steel, 0, .5, 0); legs(T.steel, .014, .012, .5, .17, .25); box(c, .34, .012, .012, T.steel, 0, .22, .16);
     const bk = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .2, 18, 1, true, Math.PI * .65, Math.PI * .7), T.dss); bk.position.set(0, .72, .0); bk.castShadow = true; c.add(bk); [-.17, .17].forEach(a => box(c, .018, .2, .018, T.steel, a, .6, -.16));
-  } else if (sty === 'bent') {
-    cyl(c, .21, .2, .035, T.cane, 0, .5, 0, 20); cyl(c, .215, .215, .03, T.bent, 0, .487, 0, 20); legs(T.bent, .016, .011, .5, .15, .25);
-    const hp = new THREE.Mesh(new THREE.TorusGeometry(.2, .014, 6, 20, Math.PI * 1.1), T.bent); hp.position.set(0, .6, -.2); hp.rotation.z = -Math.PI * .05; c.add(hp); [-.19, .19].forEach(a => cyl(c, .014, .014, .2, T.bent, a, .58, -.2, 6)); box(c, .02, .2, .012, T.bent, 0, .68, -.2);
+  } else if (sty === 'bent') {   // ghế bistro Pháp: khung gỗ sáng uốn liền khối, đệm ngồi dày bọc kem trơn, tựa lưng tròn mỏng có đệm, vòng gác chân
+    const cr = M('#efe6d2', {roughness:.92}), W = T.bent;
+    [-1, 1].forEach(sd => {
+      limb(c, [[sd * .24, 0, .24], [sd * .22, .22, .22], [sd * .21, .46, .2]], .024, .02, W);
+      limb(c, [[sd * .24, 0, -.24], [sd * .22, .22, -.23], [sd * .21, .46, -.22], [sd * .2, .68, -.25], [sd * .2, .84, -.28], [sd * .2, .93, -.3]], .024, .018, W);
+    });
+    const tr = new THREE.Mesh(new THREE.TorusGeometry(.255, .022, 8, 40), W); tr.rotation.x = Math.PI / 2; tr.position.y = .455; tr.castShadow = true; c.add(tr);   // vòng khung ngồi liền với bốn chân
+    cyl(c, .245, .245, .03, W, 0, .46, 0, 28);
+    ftLathe(c, cr, [[0, 0], [.24, 0], [.275, .02], [.285, .05], [.27, .085], [.2, .1], [0, .105]], 0, .475, 0, 32);   // đệm ngồi dày, mép tròn mềm
+    const rg = new THREE.Mesh(new THREE.TorusGeometry(.215, .017, 8, 44), W); rg.position.set(0, .93, -.3); rg.rotation.x = -.13; rg.castShadow = true; c.add(rg);   // vành tựa lưng nối liền hai chân sau
+    const bkc = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, .04, 32), cr); bkc.position.set(0, .93, -.285); bkc.rotation.x = Math.PI / 2 - .13; c.add(bkc);   // đệm lưng mỏng
+    const bke = new THREE.Mesh(new THREE.TorusGeometry(.2, .02, 8, 32), cr); bke.position.set(0, .93, -.285); bke.rotation.x = -.13; c.add(bke);
+    const fr = new THREE.Mesh(new THREE.TorusGeometry(.275, .014, 6, 36), W); fr.rotation.x = Math.PI / 2; fr.position.y = .2; c.add(fr);   // vòng gác chân
   } else {   // 'uph': ghế bọc vải chân vàng đồng
     box(c, .5, .1, .48, T.fabric, 0, .46, 0); legs(T.brass, .016, .01, .4, .2, .2); const bk = box(c, .5, .4, .08, T.fabric, 0, .76, -.22); bk.rotation.x = -.1; box(c, .52, .03, .5, T.brass, 0, .405, 0);
   }
@@ -2190,8 +2221,9 @@ function buildTable(slot, type, rot) {
   const g = new THREE.Group(); g.position.set(slot.x, 0, slot.z); g.rotation.y = rot ? Math.PI / 2 : 0; scene.add(g);
   if (type === 'round') {
     cyl(g, .68, .68, .08, tableMat, 0, .75, 0, 28); cyl(g, .08, .08, .7, dark, 0, .38, 0); cyl(g, .3, .3, .05, dark, 0, .03, 0);
-  } else if (type === 'sofa') {
-    box(g, 1.1, .08, .7, tableMat, 0, .55, 0); [[-.5, -.3], [.5, -.3], [-.5, .3], [.5, .3]].forEach(([a, b]) => box(g, .06, .5, .06, dark, a, .28, b));
+  } else if (type === 'sofa') {   // bàn trà gỗ óc chó mặt tròn, chân chữ X
+    const wn = M('#6a4429', {roughness:.55}); cyl(g, .42, .42, .04, wn, 0, .565, 0, 36); cyl(g, .3, .3, .02, wn, 0, .53, 0, 24);
+    [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => limb(g, [[a * .38, 0, b * .38], [a * .2, .26, b * .2], [a * .04, .52, b * .04]], .03, .024, wn));
   } else if (type === 'mini') {
     box(g, .9, .06, .9, tableMat, 0, .72, 0); [[-.36, -.36], [.36, -.36], [-.36, .36], [.36, .36]].forEach(([a, b]) => box(g, .05, .7, .05, dark, a, .36, b));
   } else if (type === 'vip') {
@@ -2211,8 +2243,10 @@ function buildTable(slot, type, rot) {
   } else if (type === 'long8') {
     const T = TM(); box(g, 2.6, .07, .9, T.marble, 0, .76, 0); box(g, 2.5, .04, .82, T.brass, 0, .715, 0);
     [-.9, .9].forEach(x => { box(g, .1, .7, .74, T.brass, x, .36, 0); box(g, .3, .04, .8, T.brass, x, .02, 0); }); box(g, 1.7, .05, .05, T.brass, 0, .3, 0);
-  } else if (type === 'pari') {
-    const T = TM(); cyl(g, .4, .4, .03, T.marble, 0, .745, 0, 32); cyl(g, .415, .415, .014, T.brass, 0, .733, 0, 32); cyl(g, .035, .05, .7, T.iron, 0, .37, 0, 10); cyl(g, .26, .3, .04, T.iron, 0, .02, 0, 18); cyl(g, .1, .06, .1, T.iron, 0, .15, 0, 10);
+  } else if (type === 'pari') {   // bàn bistro Pháp: mặt đá cẩm thạch tròn, chân trụ gang đen ba chân cong
+    const T = TM(), iron = T.iron; cyl(g, .56, .56, .035, T.marble, 0, .743, 0, 40); cyl(g, .575, .575, .014, T.brass, 0, .728, 0, 40); cyl(g, .16, .12, .05, iron, 0, .695, 0, 20);
+    ftLathe(g, iron, [[0, 0], [.05, 0], [.058, .04], [.04, .1], [.058, .16], [.08, .2], [.046, .26], [.034, .34], [.05, .4], [.034, .46], [.032, .56], [.062, .62], [.08, .66], [0, .66]], 0, .04, 0, 16); sph(g, .1, iron, 0, .07, 0).scale.y = .7;
+    for (let k = 0; k < 3; k++) { const gr = new THREE.Group(); gr.rotation.y = k * 2.094; g.add(gr); limb(gr, [[.03, .1, 0], [.16, .12, 0], [.3, .07, 0], [.38, .015, 0]], .038, .022, iron); sph(gr, .038, iron, .38, .02, 0).scale.y = .6; }
   } else if (type === 'gbistro') {
     const iron = M('#16171a', {roughness:.4, metalness:.7}), mt = new THREE.MeshStandardMaterial({map:marbleTex(), roughness:.2, metalness:.02});
     cyl(g, .45, .45, .03, mt, 0, .745, 0, 40); cyl(g, .47, .47, .012, mt, 0, .725, 0, 40); cyl(g, .13, .1, .04, iron, 0, .7, 0, 20);
@@ -2238,9 +2272,25 @@ function buildTable(slot, type, rot) {
     const sr = new THREE.Mesh(new THREE.TorusGeometry(.27, .013, 6, 40), wm); sr.rotation.x = Math.PI / 2; sr.position.y = .2; c.add(sr);
     [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([a, b]) => sph(c, .024, wm, a * .22, .006, b * .22).scale.y = .5);
   };
+  const sofaChair = (x, z, ry) => {   // ghế bành gỗ óc chó: khung liền khối (chân sau - lưng - tay vịn - chân trước), nệm ngồi dày, gối lưng dày, nan lưng nghiêng
+    const c = new THREE.Group(); c.position.set(x, 0, z); c.rotation.y = ry; g.add(c);
+    const wn = M('#5a3a24', {roughness:.55}), fb = M('#c9c5bf', {roughness:1}), fb2 = M('#bdb9b3', {roughness:1});
+    [-1, 1].forEach(sd => {
+      limb(c, [[sd * .36, 0, -.3], [sd * .36, .3, -.31], [sd * .36, .58, -.34], [sd * .36, .86, -.44], [sd * .36, .96, -.49]], .036, .03, wn);   // chân sau liền thanh tựa lưng
+      limb(c, [[sd * .36, .62, -.33], [sd * .36, .68, -.12], [sd * .37, .68, .18], [sd * .37, .62, .34], [sd * .36, .34, .37], [sd * .36, 0, .38]], .034, .03, wn);   // tay vịn cong nối xuống chân trước
+      box(c, .05, .07, .66, wn, sd * .36, .36, .03);   // thanh ngang hông ghế
+    });
+    box(c, .72, .07, .05, wn, 0, .36, .36); box(c, .72, .07, .05, wn, 0, .36, -.31);   // khung ngồi
+    box(c, .76, .05, .05, wn, 0, .96, -.49);   // thanh trên lưng
+    [-.24, -.08, .08, .24].forEach(a => { const sl = box(c, .035, .5, .03, wn, a, .72, -.44); sl.rotation.x = -.22; });   // nan lưng
+    box(c, .66, .13, .66, fb, 0, .46, .02);   // nệm ngồi dày
+    box(c, .6, .06, .6, fb2, 0, .535, .03);
+    const bk = box(c, .62, .46, .15, fb, 0, .8, -.33); bk.rotation.x = -.2;   // gối tựa lưng dày
+  };
   if (TBL_SEATS[type]) tblChairs(g, type);
   else if (type === 'gr4') { gch(0, -.8, 0); gch(0, .8, Math.PI); gch(-.8, 0, Math.PI / 2); gch(.8, 0, -Math.PI / 2); }
   else if (type === 'gbistro') { bch(0, -.85, 0); bch(0, .85, Math.PI); }
+  else if (type === 'sofa') { sofaChair(0, -.85, 0); sofaChair(0, .85, Math.PI); }
   else if (type === 'gumb') { gch(0, -.85, 0); gch(0, .85, Math.PI); }
   else if (type === 'gsofa') [[-.95, 0], [.95, Math.PI]].forEach(([z, ry]) => { const c = new THREE.Group(); c.position.set(0, 0, z); c.rotation.y = ry; g.add(c); const rat = M('#8a6a45', {roughness:.95}), cush = M('#efe6d2', {roughness:1});
     box(c, 1.2, .3, .62, rat, 0, .3, 0); box(c, 1.2, .5, .12, rat, 0, .62, -.27); [-1, 1].forEach(sd => box(c, .12, .34, .62, rat, sd * .54, .5, 0)); box(c, 1.0, .12, .52, cush, 0, .5, .02); const bc = box(c, .9, .34, .12, cush, 0, .78, -.2); bc.rotation.x = -.18;
@@ -2368,7 +2418,7 @@ const DECO_CFG = {
   cat:{pivot:[1.12, -2.3]},
   standee:{pivot:[7.8, 4.6], col:['Màu bảng', '#1d1d20']},
   books:{pos:[-6.7, 2.7], col:['Màu gỗ', '#5a4030']},
-  md_vinyl:{pivot:[6.7, 0]}, md_vinwall:{pivot:[-3.8, -4.97]}, cab_ceramic:{pivot:[-6.7, .95], col:['Màu gỗ', '#7a5236']}, cab_model:{pivot:[-6.7, -.15], col:['Màu gỗ', '#2b2b30']}, cab_antique:{pivot:[-6.7, -1.25], col:['Màu gỗ', '#4a2c1a']},
+  md_vinyl:{pivot:[6.7, 0]}, md_vinwall:{pivot:[6.99, -.3]}, cab_ceramic:{pivot:[-6.7, .95], col:['Màu gỗ', '#7a5236']}, cab_model:{pivot:[-6.7, -.15], col:['Màu gỗ', '#2b2b30']}, cab_antique:{pivot:[-6.7, -1.25], col:['Màu gỗ', '#4a2c1a']},
   g_torii:{pivot:[-18.5, 1.0]}, g_sakura:{pivot:[-24.2, -2.4]}, g_momiji:{pivot:[-24.4, 5.4]}, g_niwaki:{pivot:[-14.6, 6.8]}, g_tsukubai:{pivot:[-11.0, -3.4]}, g_pagoda:{pivot:[-16.0, 3.6]}, g_bridge:{pivot:[-22.4, 2.3]}, g_bamfence:{pivot:[-15.5, 8.0]}, g_karesansui:{pivot:[-21.0, -1.2]},
   g_dl_hydra:{pivot:[-23.0, -3.6]}, g_dl_daisy:{pivot:[-16.0, -3.2]}, g_dl_fire:{pivot:[-12.0, 4.6]}, g_dl_cart:{pivot:[-10.8, 6.2]}, g_dl_arch:{pivot:[-19.5, 3.4]}, g_dl_mill:{pivot:[-25.0, 7.0]}, g_dl_cabin:{pivot:[-20.8, 7.0]}, g_dl_bougain:{pivot:[-25.2, -1.0], styles:['Đỏ', 'Hồng', 'Tím', 'Cam', 'Trắng'], sl:'Màu hoa'}, g_dl_rose:{pivot:[-14.6, -1.4]}, g_bamrow:{pivot:[-18.0, -3.7]}, g_umbrella:{pivot:[-19.5, 3.4]}, g_m_planter:{pivot:[-14.4, -3.5]}, g_m_cypress:{pivot:[-20.4, -3.5]}, g_ft_tier:{pivot:[-13.2, 3.0]}, g_ft_jets:{pivot:[-23.6, 3.2]}, g_ft_urn:{pivot:[-14.6, -3.2]}, g_gr_wall:{pivot:[-25.6, 1.6]}, g_gr_sunflower:{pivot:[-11.8, -3.4]}, g_gr_vinefence:{pivot:[-22.0, -3.9]}, g_gr_lotus:{pivot:[-16.8, 5.6]}, g_gr_lavender:{pivot:[-12.2, 0.8]}, g_gr_tulip:{pivot:[-16.0, 1.0], styles:['Đỏ', 'Vàng', 'Hồng', 'Trắng', 'Cam', 'Tím'], sl:'Màu hoa'},  g_gr_mai:{pivot:[-19.0, 0.4]}, g_md_arclamp:{pivot:[-15.2, 5.0]}, g_gr_phuong:{pivot:[-21.5, 6.2]}, g_gr_path:{pivot:[-17.6, 4.0], styles:['Thẳng', 'Rẽ cong 90°'], sl:'Kiểu'},
   g_waterwall:{pivot:[-24.0, 1.8]}, g_screen:{pivot:[-21.4, -3.4]}, 
@@ -2384,11 +2434,16 @@ const decoPivot = id => RUGDEF[id] ? [rugOpt(id).x, rugOpt(id).z] : (DECO_CFG[id
 const LEFT_DECOR = new Set(['books', 'cab_ceramic', 'cab_model', 'cab_antique', 'painting', 'lamp_wall', 'plant_hang', 'bonsai', 'pastry', 'cat', 'ac', 'lamp_floor']);
 const decoDX = id => LEFT_DECOR.has(id) ? -SH : 0;
 const WALL_SNAP = new Set(['md_vinwall']);
-function wallSpot(id) {   // đồ treo tường tự bám vào vách sau / trái / phải theo số lần xoay
-  const o = decoOpt(id), rot = (o.rot || 0) % 3, ps = decoPivot(id) || [-3.8, -4.97];
-  if (rot === 0) return {x:clamp(ps[0] + (o.dx || 0), -8.0, 6.0), z:-4.99, th:0};
-  if (rot === 1) return {x:-9.39, z:clamp(ps[1] + (o.dz || 0), -3.4, 3.4), th:Math.PI / 2};
-  return {x:7.09, z:clamp(ps[1] + (o.dz || 0), -3.4, -.3), th:-Math.PI / 2};
+function wallSpot(id) {   // đồ treo tường tự bám vào vách gần nhất (sau / trái / phải)
+  const o = decoOpt(id), ps = decoPivot(id) || [6.99, -.3], px = ps[0] + (o.dx || 0), pz = ps[1] + (o.dz || 0);
+  const dB = Math.abs(pz + 4.99), dL = Math.abs(px + 9.39), dR = Math.abs(px - 6.99), m = Math.min(dB, dL, dR);
+  if (m === dB) return {x:clamp(px, -8.0, 6.0), z:-4.99, th:0, w:0};
+  if (m === dL) return {x:-9.39, z:clamp(pz, -3.4, 3.4), th:Math.PI / 2, w:1};
+  return {x:6.99, z:clamp(pz, -3.4, -.3), th:-Math.PI / 2, w:2};
+}
+function wallCycle(id) {   // nút xoay: chuyển sang vách kế tiếp
+  const w = wallSpot(id).w, ps = decoPivot(id) || [6.99, -.3], T = [[-1, -4.99], [-9.39, -1], [6.99, -.3]][(w + 1) % 3];
+  return {dx:T[0] - ps[0], dz:T[1] - ps[1]};
 }
 const decoCanRot = id => id !== 'cat' && !!decoPivot(id);
 function applyDecoXform(id, g) {
@@ -2423,14 +2478,32 @@ function cakeSvg(id) {
 }
 function addCake(g, id, dx, dz, sc, noPlate) {
   const k = new THREE.Group(); k.position.set(dx, 0, dz); k.scale.setScalar(sc || 1);
-  const pl = new THREE.Mesh(new THREE.CylinderGeometry(.17, .15, .02, 18), M('#f7f4ee')); pl.position.y = .01; if (!noPlate) k.add(pl);
-  const mat = c => new THREE.MeshStandardMaterial({color:c, roughness:.6});
-  const put = (geo, c, x, y, z) => { const m = new THREE.Mesh(geo, mat(c)); m.position.set(x, y, z); m.castShadow = true; k.add(m); return m; };
-  if (id === 'croissant') [[-.075, .055, 0, .3], [-.035, .075, .02, .15], [0, .085, .03, 0], [.035, .075, .02, -.15], [.075, .055, 0, -.3]].forEach(([x, y, z, r], i) => { const m = put(new THREE.SphereGeometry(.05 + (i === 2 ? .012 : 0), 10, 8), i % 2 ? '#c98230' : '#d9953f', x, y, z); m.scale.set(1.15, .85, 1.3); m.rotation.z = r; });
-  else if (id === 'donut') { const t = put(new THREE.TorusGeometry(.075, .034, 8, 18), '#dca25a', 0, .05, 0); t.rotation.x = Math.PI / 2; const gl = put(new THREE.TorusGeometry(.075, .03, 8, 18), '#f08bb4', 0, .062, 0); gl.rotation.x = Math.PI / 2; gl.scale.set(1, 1, .6); }
-  else if (id === 'cheesecake') { put(new THREE.CylinderGeometry(.1, .1, .02, 14, 1, false, 0, 1.4), '#c08a4a', 0, .03, 0); put(new THREE.CylinderGeometry(.1, .1, .06, 14, 1, false, 0, 1.4), '#f6e6b8', 0, .07, 0); put(new THREE.SphereGeometry(.024, 8, 6), '#d6304a', .035, .12, .02); }
-  else if (id === 'tiramisu') { put(new THREE.BoxGeometry(.2, .026, .11), '#c79a62', 0, .03, 0); put(new THREE.BoxGeometry(.2, .024, .11), '#f3e6c8', 0, .055, 0); put(new THREE.BoxGeometry(.2, .02, .11), '#7a4e2c', 0, .077, 0); put(new THREE.BoxGeometry(.2, .024, .11), '#f3e6c8', 0, .099, 0); put(new THREE.BoxGeometry(.2, .012, .11), '#4a2a18', 0, .117, 0); }
-  else { put(new THREE.BoxGeometry(.19, .03, .11), '#a5202c', 0, .035, 0); put(new THREE.BoxGeometry(.19, .014, .11), '#fbf2e4', 0, .057, 0); put(new THREE.BoxGeometry(.19, .03, .11), '#a5202c', 0, .079, 0); put(new THREE.BoxGeometry(.19, .016, .11), '#fbf2e4', 0, .102, 0); }
+  const rim = M('#ece6da', {roughness:.35});
+  if (!noPlate) { const pl = new THREE.Mesh(new THREE.CylinderGeometry(.235, .19, .022, 28), M('#f8f5ef', {roughness:.3})); pl.position.y = .011; k.add(pl); const rr = new THREE.Mesh(new THREE.TorusGeometry(.2, .01, 6, 30), rim); rr.rotation.x = Math.PI / 2; rr.position.y = .022; k.add(rr); }
+  const ck = new THREE.Group(); ck.position.y = .02; ck.scale.setScalar(1.3); k.add(ck);
+  const mat = (c, r) => new THREE.MeshStandardMaterial({color:c, roughness:r === undefined ? .6 : r, side:THREE.DoubleSide});
+  const put = (geo, c, x, y, z, r) => { const m = new THREE.Mesh(geo, mat(c, r)); m.position.set(x, y, z); m.castShadow = true; ck.add(m); return m; };
+  const wedge = (R, h, ang, c, y, r) => { try { const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.absarc(0, 0, R, -ang / 2, ang / 2, false); sh.lineTo(0, 0); const ge = new THREE.ExtrudeGeometry(sh, {depth:h, bevelEnabled:false, curveSegments:12}); ge.rotateX(-Math.PI / 2); return put(ge, c, 0, y, 0, r); } catch (e) { return put(new THREE.CylinderGeometry(R, R, h, 14), c, 0, y + h / 2, 0, r); } };
+  if (id === 'croissant') {   // bánh sừng bò hình lưỡi liềm, nhiều đốt, đầu nhọn, vỏ vàng nâu bóng
+    const N = 9; for (let i = 0; i < N; i++) { const u = i / (N - 1), a = -1.25 + u * 2.5, sz = .022 + .04 * Math.sin(Math.PI * Math.pow(u, .9)), R = .095;
+      const m = put(new THREE.SphereGeometry(1, 12, 9), i % 2 ? '#c98a3a' : '#dba24f', Math.sin(a) * R, .03 + sz * .7, -Math.cos(a) * R + .06, .45); m.scale.set(sz * 1.05, sz * .85, sz * 1.5); m.rotation.y = -a; }
+    put(new THREE.SphereGeometry(.014, 8, 6), '#e9c27a', 0, .105, -.035, .4);
+  } else if (id === 'donut') {   // donut phủ men hồng, rắc cốm màu
+    const t = put(new THREE.TorusGeometry(.075, .04, 12, 26), '#d89f5a', 0, .045, 0, .7); t.rotation.x = Math.PI / 2;
+    const gl = put(new THREE.TorusGeometry(.075, .036, 12, 26), '#f08fb5', 0, .058, 0, .25); gl.rotation.x = Math.PI / 2; gl.scale.set(1, 1, .62);
+    ['#fff', '#ffd23f', '#4aa3df', '#7bd36b', '#fff', '#ff6a6a'].forEach((c, i2) => { const a = i2 * 1.1 + .3, rr = .075 + (i2 % 2 ? .012 : -.012); const sp = put(new THREE.BoxGeometry(.014, .004, .004), c, Math.cos(a) * rr, .093, Math.sin(a) * rr, .5); sp.rotation.y = a * 2; });
+  } else if (id === 'cheesecake') {   // miếng cheesecake: đế bích quy, nhân kem vàng nhạt, sốt dâu và dâu tươi
+    wedge(.15, .022, .95, '#b9824a', 0, .8); wedge(.15, .075, .95, '#f6e7bb', .022, .55); wedge(.152, .012, .95, '#c9242f', .097, .25);
+    const sb = put(new THREE.SphereGeometry(.03, 10, 8), '#d92b3a', .06, .13, 0, .3); sb.scale.set(1, 1.15, 1); put(new THREE.ConeGeometry(.016, .014, 6), '#3d8a3a', .06, .162, 0, .8);
+  } else if (id === 'tiramisu') {   // tiramisu nhiều lớp bánh ngón thấm cà phê và kem mascarpone, phủ bột cacao
+    const L = [['#b98a56', .026], ['#f4e8cc', .026], ['#8a5a32', .022], ['#f4e8cc', .026], ['#6b4226', .014]]; let y = 0;
+    L.forEach(([c, h]) => { put(new THREE.BoxGeometry(.2, h, .115), c, 0, y + h / 2, 0, .9); y += h; });
+    for (let q = 0; q < 8; q++) put(new THREE.BoxGeometry(.012, .006, .008), '#3b2314', -.08 + q * .023, y + .004, (q % 2 ? .02 : -.025), .9);
+    put(new THREE.SphereGeometry(.014, 8, 6), '#4a2a18', .07, y + .012, .02, .5);
+  } else {   // red velvet: lớp bánh đỏ xen kem cheese trắng, vụn bánh đỏ trên mặt
+    wedge(.15, .03, 1.0, '#a3202c', 0, .8); wedge(.152, .016, 1.0, '#fbf3e6', .03, .5); wedge(.15, .03, 1.0, '#a3202c', .046, .8); wedge(.152, .016, 1.0, '#fbf3e6', .076, .5); wedge(.15, .026, 1.0, '#a3202c', .092, .8); wedge(.153, .02, 1.0, '#fbf3e6', .118, .5);
+    [[.05, .01], [.08, -.02], [.03, -.03], [.07, .04]].forEach(([x, z]) => put(new THREE.SphereGeometry(.009, 6, 5), '#b3232f', x, .14, z, .8));
+  }
   g.add(k); return k;
 }
 
@@ -2479,7 +2552,7 @@ function bladeGeo(w, k, strip) {
   const key = w + '_' + k + '_' + (strip | 0); if (_bladeC[key]) return _bladeC[key];
   const n = 8, P = [], N = [], I = [];
   for (let i = 0; i <= n; i++) {
-    const t = i / n, hw = w * Math.pow(Math.sin(Math.PI * Math.pow(t, .7)), .8) * (strip === 2 ? 1.2 : strip ? .28 : 1), z = k * t * t + (strip === 2 ? -.006 : strip ? .006 : 0), ny = -2 * k * t, nl = Math.hypot(1, ny);
+    const t = i / n, hw = w * Math.pow(Math.sin(Math.PI * Math.pow(t, .7)), .8) * (strip === 2 ? 1.2 : strip === 5 ? 1.12 : (strip === 1 || strip === 7 || strip === 8) ? .28 : 1), z = k * t * t + ({2:-.006, 5:0, 6:-.007, 7:-.013, 4:.005, 8:.012, 1:.006}[strip] || 0), ny = -2 * k * t, nl = Math.hypot(1, ny);
     P.push(-hw, t, z, hw, t, z); N.push(0, ny / nl, 1 / nl, 0, ny / nl, 1 / nl);
     if (i < n) { const a = i * 2; I.push(a, a + 1, a + 3, a, a + 3, a + 2); }
   }
@@ -2533,9 +2606,7 @@ function plantMesh(g, kind, x, y0, z, s, o) {
     const SN = ['#1f5a32', '#27683a', '#1c5230', '#2b7040'];
     for (let i = 0; i < 13; i++) {
       const a = i * 2.39 + .4, rr = (.03 + (i % 4) * .035) * s, L = (.5 + ((i * 7) % 6) * .09 + (i < 4 ? .12 : 0)) * s, tilt = .03 + (i % 3) * .07, yaw = Math.PI / 2 - a, px = x + Math.cos(a) * rr, pz = z + Math.sin(a) * rr, w = .085 - (i % 3) * .008;
-      add(bladeGeo(w, .1, 2), [px, y0, pz], [tilt, yaw, 0], [L, L, L], '#d8d472');
-      add(bladeGeo(w, .1, false), [px, y0, pz], [tilt, yaw, 0], [L, L, L], SN[i % 4]);
-      add(bladeGeo(w * 1.8, .1, 1), [px, y0, pz], [tilt, yaw, 0], [L, L, L], '#4b9a5e');
+      [[5, '#d8d472', 1], [4, SN[i % 4], 1], [6, SN[i % 4], 1], [8, '#4b9a5e', 1.8], [7, '#4b9a5e', 1.8]].forEach(([sp, col, wm]) => add(bladeGeo(w * wm, .1, sp), [px, y0, pz], [tilt, yaw, 0], [L, L, L], col));   // lá có viền vàng và sọc giữa ở cả hai mặt
     }
   } else if (kind === 'fern') {   // dương xỉ: ba tầng tàu lá (rủ ngoài, cong giữa, đứng trong) xen kẽ góc, lá chét dày
     const TI = [[.3, .7, .8, ['#3f8a2a', '#4a9a30', '#357a28'], 10], [.8, .75, .9, ['#69ac34', '#5a9c30', '#79b83a'], 8], [1.2, .4, .72, ['#a3d046', '#8fc23c', '#b3da56'], 6]];
@@ -3980,10 +4051,10 @@ function buildDecor(id) {
       for (let i = 0; i < 9; i++) { const y = 1.2 + i * .42, R = 1.3 - i * .12, sw = Math.sin(y * .9) * .1; limb(s, [[sw, y - .05, 0], [sw + R * .35, y + .04, R * .2], [sw + R * .75, y - .18, R * .3]], .03, .01, bark); tier(s, nt, sw, y, 0, R, 3, .55, i * 7 + 1); }
       cardsInst(s, nt, Array.from({length:8}, (_, k) => [Math.sin(k) * .12, 4.5 + k * .06, Math.cos(k) * .12, .75 - k * .05, (k % 3 - 1) * .4, k * .8, 0, TINTS[k % 5]]));
     } else if (bid === 'g_lights') {
-      const bulb = M('#ffe2a8', {emissive:'#ffc566', emissiveIntensity:1}), wire = M('#2a2a2e'); gardenStrip(s, -1.7, 1.7, 0, 1.8);
+      const bulb = M('#ffe2a8', {emissive:'#ffc566', emissiveIntensity:.35}), wire = M('#2a2a2e'), dimH = gardenHaloM.clone(); dimH.opacity = (gardenHaloM.opacity === undefined ? 1 : gardenHaloM.opacity) * .35; gardenStrip(s, -1.7, 1.7, 0, 1.8);
       [-1.7, 1.7].forEach(x => { cyl(s, .05, .07, 2.5, wood, x, 1.25, 0, 8); sph(s, .07, wood, x, 2.5, 0); box(s, .4, .06, .06, wood, x, .03, 0); });
       for (let row = 0; row < 2; row++) {
-        let prev = null; for (let i = 0; i <= 10; i++) { const u = i / 10, x = -1.7 + u * 3.4, y = 2.42 - row * .22 - .38 * Math.sin(Math.PI * u), z = row * .02; const bl = sph(s, .055, bulb, x, y - .05, z); bl.castShadow = false; lampHalo(s, x, y - .05, z, .95);
+        let prev = null; for (let i = 0; i <= 10; i++) { const u = i / 10, x = -1.7 + u * 3.4, y = 2.42 - row * .22 - .38 * Math.sin(Math.PI * u), z = row * .02; const bl = sph(s, .055, bulb, x, y - .05, z); bl.castShadow = false; lampHalo(s, x, y - .05, z, .8).material = dimH;
           if (prev) { const dx = x - prev[0], dy = y - prev[1], len = Math.hypot(dx, dy), w = box(s, len, .012, .012, wire, (x + prev[0]) / 2, (y + prev[1]) / 2, z); w.rotation.z = Math.atan2(dy, dx); w.castShadow = false; } prev = [x, y]; }
       }
     } else if (bid === 'g_swing') {   // xích đu có giàn hoa phủ kín mái, dây leo lá uốn lượn
@@ -4430,7 +4501,7 @@ function buildGarden() {
   scene.add(g); extGroups.push(g);
 }
 function buildExt() {
-  if (frontWall) { frontWall.visible = true; frontWall.position.z = 5.15 + 3 * (S.expand || 0); }
+  if (frontWall) { frontWall.visible = (typeof wallVis === 'function' ? wallVis() : true); frontWall.position.z = 5.15 + 3 * (S.expand || 0); }
   extGroups.forEach(g => scene.remove(g)); extGroups.length = 0;
   for (let k = 1; k <= S.expand; k++) {
     const g = new THREE.Group(), zc = 5 + (k - 1) * 3 + 1.5, trim = M('#5a4636');
@@ -4485,8 +4556,8 @@ const cam = {x:0, y:10.7, z:14.6, yaw:0, pitch:.62}; let camMoved = false;
 let panelShift = 0;
 function resetCam() {
   const asp = camera.aspect || 1.6, ex = S.expand || 0, pol = .95;
-  const r = clamp(17 * Math.pow(Math.max(1, 1.5 / asp), .9), 17, 34) * (1 + .17 * ex) * (S.setup ? 1.28 : 1) * (S.garden ? 1.12 : 1) * .82, tz = .8 + 1.6 * ex;
-  cam.x = clamp((asp - 1) * 3, 0, 2.2) + 1.4 - SH / 2 - (S.garden ? 6 : 0); cam.y = .8 + r * Math.cos(pol); cam.z = tz + r * Math.sin(pol); cam.yaw = 0;
+  const r = clamp(17 * Math.pow(Math.max(1, 1.5 / asp), .9), 17, 34) * (1 + .17 * ex) * (S.setup ? 1.28 : 1) * (S.garden ? 1.12 : 1) * .82, tz = .45 + 1.5 * ex;
+  cam.x = -1.15; cam.y = .8 + r * Math.cos(pol); cam.z = tz + r * Math.sin(pol); cam.yaw = 0;
   cam.pitch = Math.atan2(r * Math.cos(pol), r * Math.sin(pol)); camMoved = false;
 }
 function aim() {
@@ -4538,7 +4609,7 @@ const brewMult = () => 1;
 const WAGE_W = 200000, WAGE_B = 300000;
 let tut = {on:false, i:0, cust:null}, lastCust = null;
 const GATE_X = -.3;   // lối đi sát đầu bên phải quầy pha chế
-const STAFF_HOMES = [V(.35, 0, -2.4), V(.35, 0, -3.3), V(1.15, 0, -2.4), V(1.15, 0, -3.3), V(1.95, 0, -2.85)];
+const STAFF_HOMES = [V(.35, 0, -2.4), V(1.15, 0, -2.4), V(1.95, 0, -2.4), V(.35, 0, -3.3), V(1.15, 0, -3.3)];
 buildBarista();
 function syncBaristas() {
   bEnts.forEach(e => scene.remove(e.p.g)); bEnts.length = 0;
@@ -4565,6 +4636,8 @@ function syncStaff() {
 /* ---- âm thanh ---- */
 const CFG_KEY = 'cafe-sim-3d-settings';
 const CFG = Object.assign({music:true, sfx:true, mv:.5, sv:.8}, (() => { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || {}; } catch (e) { return {}; } })());
+function wallVis() { try { return !CFG.hideWall; } catch (e) { return true; } }
+function applyWall() { if (typeof frontWall !== 'undefined' && frontWall) frontWall.visible = wallVis(); }
 const saveCfg = () => { try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) {} };
 let AC = null, musicGain = null, musicTimer = null, mStep = 0, mNext = 0, titleOn = true;
 function setTitle(on) { titleOn = on; $('#title').hidden = !on; }
@@ -4622,9 +4695,9 @@ function stopMusic() { clearInterval(musicTimer); musicTimer = null; if (musicGa
 function applyAudioCfg() { if (CFG.music) { startMusic(); if (musicGain) musicGain.gain.value = CFG.mv * .35; } else stopMusic(); }
 
 /* ---- UI helpers ---- */
-function toast(msg, bad) {
+function toast(msg, bad, ms) {
   const d = document.createElement('div'); d.className = 'toast' + (bad ? ' bad' : ''); d.textContent = msg; d.onclick = () => d.remove();
-  $('#toast').appendChild(d); setTimeout(() => d.remove(), 3200);
+  $('#toast').appendChild(d); setTimeout(() => d.remove(), ms || 3200);
 }
 function toScreen(v) {
   const p = v.clone().project(camera), w = canvas.clientWidth, h = canvas.clientHeight;
@@ -4912,8 +4985,8 @@ function pedSteer(e, dir) {
   let sx = 0, sz = 0; const g = e.p.g, me = e._u || (e._u = ++pedUid), R = .95;
   const chk = o => {
     if (o !== e && o.grp && o.grp === e.grp && g.position.x > 7.4 && !e.atTable && !o.atTable && !o.holdCar && o.state !== 'seated' && o.p.g.visible !== false) {   // người đi cùng nhóm: giãn khoảng cách, không dính nhau
-      const og = o.p.g, rx = og.position.x - g.position.x, rz = og.position.z - g.position.z, dist = Math.hypot(rx, rz), RG = .95;
-      if (dist < RG && dist > .001) { const k = (1 - dist / RG) * 1.7; sx -= rx / dist * k; sz -= rz / dist * k; } return;
+      const og = o.p.g, rx = og.position.x - g.position.x, rz = og.position.z - g.position.z, dist = Math.hypot(rx, rz), RG = 1.6;
+      if (dist < RG && dist > .001) { const k = (1 - dist / RG) * 2.6; sx -= rx / dist * k; sz -= rz / dist * k; } return;
     }
     if (o === e || (o.grp && o.grp === e.grp) || o.atTable || o.holdCar || o.state === 'seated' || o.p.g.visible === false) return;
     const og = o.p.g, rx = og.position.x - g.position.x, rz = og.position.z - g.position.z, dist = Math.hypot(rx, rz);
@@ -4926,9 +4999,9 @@ function pedSteer(e, dir) {
   try { if (e.grp && e.grp.members.length > 1 && !e.atTable && e.state !== 'seated' && g.position.x > 7.4) {   // đi cùng nhóm: đi kế bên / hai hàng, giữ khoảng cách vừa phải
     const ms = e.grp.members, L = ms[0], idx = ms.indexOf(e);
     if (idx > 0 && L !== e && L.p && L.p.g.visible !== false && !L.atTable && L.state !== 'seated' && L.p.g.position.x > 7.4) {
-      const dl = Math.hypot(dir.x, dir.z) || 1, ux = dir.x / dl, uz = dir.z / dl, SL = [[0, 0], [.95, 0], [0, 1.15], [.95, 1.15], [0, 2.3], [.95, 2.3]][Math.min(idx, 5)];
+      const dl = Math.hypot(dir.x, dir.z) || 1, ux = dir.x / dl, uz = dir.z / dl, SL = [[0, 0], [1.5, 0], [0, 1.9], [1.5, 1.9], [0, 3.8], [1.5, 3.8]][Math.min(idx, 5)];
       const fx = L.p.g.position.x + (-uz) * SL[0] - ux * SL[1] - g.position.x, fz = L.p.g.position.z + ux * SL[0] - uz * SL[1] - g.position.z, dd = Math.hypot(fx, fz);
-      if (dd > .5 && dd < 6) { const k = Math.min(1, (dd - .5) * .5); sx += fx / dd * k; sz += fz / dd * k; } } } } catch (er) {}
+      if (dd > .6 && dd < 8) { const k = Math.min(1, (dd - .6) * .5); sx += fx / dd * k; sz += fz / dd * k; } } } } catch (er) {}
   return [sx, sz];
 }
 /* có ô tô đang chạy tới gần đúng hướng người đi bộ không (xe đang dừng nhường thì không tính, tránh kẹt) */
@@ -4959,7 +5032,7 @@ function obstBoxes() {
 function obstSteer(e, mx, mz, st, dt) {   // khách đi vòng qua vật cản; kẹt quá 2 giây thì đi xuyên chốc lát
   if (e.ghost > 0) { e.ghost -= dt; return [mx, mz]; }
   const obs = obstBoxes(); if (!obs.length) return [mx, mz];
-  const g = e.p.g, px = g.position.x, pz = g.position.z, R = .3, P = e.path, inb = (x, z, o, r) => x > o[0] - r && x < o[1] + r && z > o[2] - r && z < o[3] + r;
+  const g = e.p.g, px = g.position.x, pz = g.position.z, R = .2, P = e.path, inb = (x, z, o, r) => x > o[0] - r && x < o[1] + r && z > o[2] - r && z < o[3] + r;
   const L1 = P[P.length - 1], L2 = P.length > 1 ? P[P.length - 2] : null;
   const act = obs.filter(o => !inb(px, pz, o, R + .05) && !(inb(L1.x, L1.z, o, .5) || (L2 && inb(L2.x, L2.z, o, .5))));
   const hit = (x, z) => act.some(o => inb(x, z, o, R)), LA = Math.max(.6, st * 2);
@@ -5396,7 +5469,7 @@ function removeTicket(c) {
   if (own.bub && !own.keepBub && !grpT(own).length) { own.bub.remove(); own.bub = null; }
 }
 /* ----- lối đá lát trong sân vườn (khớp buildGarden) và lộ trình vào / ra vườn ----- */
-const SIDE_X = -7.0 - SH + 1.0;   // đi cách tường trái 1 mét
+const SIDE_X = -7.0 - SH + 1.5;   // đi cách tường trái 1,5 mét
 let _stone = null, _stoneK = '';
 const PATH_RE = /^g_gr_path(_\d+)?$/;
 function stonePolys() {
@@ -5695,7 +5768,7 @@ function updateCustomers(dt) {
       c.timer -= dt;
       if (c.timer <= 0) { if (c.dine) goTable(c); else { c.state = 'wait'; dirtyTickets = true; } }
     } else if (c.state === 'drinking') {
-      c.timer -= dt; if (c.timer <= 0) { if (!c.grp || c.grp.members.every(m => m === c || m.state === 'leaving' || (m.state === 'drinking' && m.timer <= 0))) { if (!c.dine && !c.ship && Math.random() < .2) c.tourOk = true; if (!c.dine && !c.ship && Math.random() < .3) c.indoorOk = true; leave(c); } }
+      c.timer -= dt; if (c.timer <= 0) { if (!c.grp || c.grp.members.every(m => m === c || m.state === 'leaving' || (m.state === 'drinking' && m.timer <= 0))) { if (!c.dine && !c.ship && Math.random() < .2) c.tourOk = true; if (!c.dine && !c.ship && Math.random() < .14) c.indoorOk = true; leave(c); } }
     }
   });
   tickets.slice().forEach(t => {
@@ -5874,7 +5947,7 @@ function navBlocked() {
   const bl = new Uint8Array(NAV.w * NAV.h), mark = (x0, x1, z0, z1) => {
     for (let i = Math.max(0, Math.floor((x0 - NAV.x0) / NAV.c)); i <= Math.min(NAV.w - 1, Math.floor((x1 - NAV.x0) / NAV.c)); i++)
       for (let j = Math.max(0, Math.floor((z0 - NAV.z0) / NAV.c)); j <= Math.min(NAV.h - 1, Math.floor((z1 - NAV.z0) / NAV.c)); j++) bl[j * NAV.w + i] = 1;
-  }, m = .3;
+  }, m = .17;
   SLOTS.forEach(s => { if (!s.group) return; const hx = s.rot ? 1.15 : .7, hz = s.rot ? .7 : 1.15; mark(s.x - hx - m, s.x + hx + m, s.z - hz - m, s.z + hz + m); });
   Object.keys(decorGroups).forEach(id => {
     if (!shown(id) || /^rug|^lamp|^chandelier|^painting|^clock|^neon|^speaker|^ac$|^plant_hang|^cat$|^pastry$/.test(id)) return;
@@ -6041,7 +6114,7 @@ function handover1(t, ent) {
   if (gv) {
     c.doneName = t.name;
     const tot = rs.reduce((a, x) => a + priceOf(x), 0);
-    const tip = c.ship ? 0 : c.vip ? Math.ceil(tot * (1 + Math.random() * 2) / 1000) * 1000 : Math.random() < tipChance(c.slot ? c.slot.type : null, !!c.slot) ? Math.ceil(tot * (.06 + .14 * frac) / 1000) * 1000 : 0;
+    const tx = 1 + tipExtra(c.slot ? c.slot.type : null, !!c.slot), tip = c.ship ? 0 : c.vip ? Math.ceil(tot * (1 + Math.random() * 2) * tx / 1000) * 1000 : Math.random() < tipChance(c.slot ? c.slot.type : null, !!c.slot) ? Math.ceil(tot * (.06 + .14 * frac) * tx / 1000) * 1000 : 0;
     rs.forEach((x, i) => items.push({gain:priceOf(x) + (i === 0 ? tip : 0), tip:i === 0 ? tip : 0}));
     t.left = tLeftIdx(t).filter(i => !(dIdx || tLeftIdx(t)).includes(i)); if (!t.left.length) t.dDone = true;
   }
@@ -6055,8 +6128,8 @@ function handover1(t, ent) {
     S.served += gv.length;
     if (level() > lb) {
       const nw = RECIPES.filter(x => unlocked(x) && !before.includes(x.id)).map(x => x.n);
-      const st = BARISTA_SLOTS.some(s => s.lvl === level()) ? ' Có thể thuê barista tự động!' : STAFF_SLOTS.some(s => s.lvl === level()) ? ' Có thể tuyển thêm nhân viên!' : '';
-      toast(`Lên cấp ${level()}!` + (nw.length ? ' Mở khóa: ' + nw.join(', ') + '.' : '') + st); renderIngs();
+      const st = BARISTA_SLOTS.some(s => s.lvl === level()) ? ' Có thể thuê barista chuyên nghiệp!' : STAFF_SLOTS.some(s => s.lvl === level()) ? ' Có thể tuyển thêm nhân viên!' : '';
+      toast(`Lên cấp ${level()}!` + (nw.length ? ' Mở khóa: ' + nw.join(', ') + '.' : '') + st, 0, 9000); renderIngs();
     }
     putCup(c, gv);
   }
@@ -6093,7 +6166,7 @@ function putCup(c, cs0) {
   cs.forEach((ids, i) => { const sg = new THREE.Group(); buildTakeCup(sg, ids, .55); const o = (i - (n - 1) / 2) * sp; if (gm) sg.position.set(-gm.dz * o, 0, gm.dx * o); else sg.position.set(o, 0, 0); g.add(sg); });
   if (c.dine && c.slot) { const pp = tablePut(c, false); g.position.set(pp.x, c.slot.group.userData.cupY, pp.z); c.cupHome = {x:pp.x, y:c.slot.group.userData.cupY, z:pp.z}; scene.add(g); }
   else if (!c.ship) { g.position.set(-.175, .87, .3); c.p.root.add(g); c.hold0 = true; }
-  else { g.position.set(.33, 1.1, .47); c.p.root.add(g); const a = c.p.arms[1]; a.rotation.x = -1.2; a.position.y = 1.2; a.position.z = .22; if (a.userData.el) { a.userData.el.rotation.x = -.75; a.userData.el.rotation.z = 0; a.rotation.z = 0; } c.hold = true; }
+  else { g.children.slice().forEach(ch => g.remove(ch)); g.add(makePaperBag()); g.position.set(.415, .98, .47); c.p.root.add(g); const a = c.p.arms[1]; a.rotation.x = -1.2; a.position.y = 1.2; a.position.z = .22; if (a.userData.el) { a.userData.el.rotation.x = -.75; a.userData.el.rotation.z = 0; a.rotation.z = 0; } c.hold = true; }
   c.cupG = g; if (c.hold0) carryUpdate(c);
 }
 
@@ -6121,11 +6194,11 @@ function endDay() {
   sh.innerHTML = `<h2>Hết ngày ${S.day}</h2>
     <div class="pl">
       <div class="lbl">Kết quả kinh doanh</div>
-      <div class="pl-row"><span>Doanh thu</span><b class="pos">+${fmt(d.rev)}</b></div>
-      <div class="pl-row sub"><span>(Tiền tip)</span><b>+${fmt(tipSum)}</b></div>
-      <div class="pl-row sum"><span>Chi phí</span><b class="neg">-${fmt(totalCost)}</b></div>
+      <div class="pl-row gold"><span>Doanh thu (bao gồm tip)</span><b>+${fmt(d.rev)}</b></div>
+      <div class="pl-row sub"><span>Tiền tip</span><b>+${fmt(tipSum)}</b></div>
+      <div class="pl-row sum gold"><span>Chi phí</span><b>-${fmt(totalCost)}</b></div>
       ${rows.map(x => `<div class="pl-row sub"><span>${x[0]}</span><b>-${fmt(x[1])}</b></div>`).join('')}
-      <div class="pl-profit"><span style="font-weight:800">Lợi nhuận</span><b class="${profit >= 0 ? 'pos' : 'neg'}">${profit >= 0 ? '+' : '-'}${fmt(Math.abs(profit))}</b></div>
+      <div class="pl-profit gold"><span style="font-weight:800">Lợi nhuận</span><b class="${profit >= 0 ? 'pos' : 'neg'}">${profit >= 0 ? '+' : '-'}${fmt(Math.abs(profit))}</b></div>
     </div>
     <div class="stats">
       <div class="stat"><span class="lbl">Ly đã bán</span><b>${d.served}</b></div>
@@ -6257,6 +6330,7 @@ function applyQuality() {
   renderer.shadowMap.autoUpdate = q === 2;
 }
 function adaptRes(fd) {
+  if (qLevel() === 2) { if (qScale !== 1) { qScale = 1; applyQuality(); } return; }
   if (fd > .25 || fd <= 0) return; qFr.push(fd); if (qFr.length < 90) return;
   const avg = qFr.reduce((a, b) => a + b, 0) / qFr.length; qFr = [];
   if (avg > .031 && qScale > .65) { qScale = Math.max(.65, qScale - .15); applyQuality(); }
@@ -6275,7 +6349,7 @@ function decorLOD(t) {
       g.traverse(m => { if (!m.isMesh) return; if (m.isInstancedMesh) { L.inst.push({m, n:m.count}); } else { try { if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); if (m.geometry.boundingSphere.radius * m.matrixWorld.getMaxScaleOnAxis() < .045) L.tiny.push(m); } catch (e) {} } L.ms.push([m, m.castShadow]); });
     }
     if (L.bad || !L.c) return;
-    const d = cp.distanceTo(L.c), far = L.far ? d > 27 : d > 33; if (far === L.far) return; L.far = far;
+    const d = cp.distanceTo(L.c), far = qLevel() === 2 ? false : L.far ? d > 27 : d > 33; if (far === L.far) return; L.far = far;
     L.ms.forEach(p => { p[0].castShadow = far ? false : p[1]; });
     L.tiny.forEach(m => { if (far) { if (m.visible) { m.visible = false; m.userData.lodHid = true; } } else if (m.userData.lodHid) { m.visible = true; m.userData.lodHid = false; } });
     L.inst.forEach(p => { p.m.count = far ? Math.ceil(p.n * .5) : p.n; });
@@ -6453,7 +6527,7 @@ function renderShop() {
   if (shopTab === 'tables') {
     const free = SLOTS.filter((x, i) => !S.tables[i] && slotOn(x)).length, cur = !placing.type ? 1 : placing.slot < 0 ? 2 : 3;
     const it = SHOP.tables.find(x => x.id === placing.type), itLock = !!it && lockedLv(it.lvl), gBad = !!it && GARDEN_ONLY_T.has(it.id) && placing.slot >= 0 && !placing.free, can = !!it && placing.slot >= 0 && (!placing.free || placing.ok) && !itLock && !gBad && (DEV() || S.money >= it.price);
-    body.innerHTML = `<div class="tbl-row">${SHOP.tables.map(t => `<button class="tcard ${poor(t.price) ? 'poor' : ''} ${lockedLv(t.lvl) ? 'lk' : ''}" data-ty="${t.id}" aria-pressed="${placing.type === t.id}">${icon(t.ic)}<b>${t.n}</b><span class="price">${lockedLv(t.lvl) ? 'Cần cấp ' + t.lvl : fmt(t.price)}</span><small>${t.d}</small>${t.tip ? `<small class="tipn">Tỉ lệ tip +${Math.round(t.tip * 100)}%</small>` : ''}</button>`).join('')}</div>
+    body.innerHTML = `<div class="tbl-row">${SHOP.tables.map(t => `<button class="tcard ${poor(t.price) ? 'poor' : ''} ${lockedLv(t.lvl) ? 'lk' : ''}" data-ty="${t.id}" aria-pressed="${placing.type === t.id}">${icon(t.ic)}<b>${t.n}</b><span class="price">${lockedLv(t.lvl) ? 'Cần cấp ' + t.lvl : fmt(t.price)}</span><small>${t.d}</small>${t.tip ? `<small class="tipn">Tỉ lệ tip +${String(+(t.tip * 100).toFixed(1)).replace('.', ',')}%</small>` : ''}</button>`).join('')}</div>
       <div class="pbar"><span class="psel">${itLock ? `Cần đạt cấp ${it.lvl} để mua mẫu này (chỉ xem trước)` : gBad ? 'Chỉ có thể đặt ở sân vườn.' : placing.free ? (placing.ok ? 'Kéo bàn tới vị trí mong muốn trong sân vườn, xoay nếu cần rồi bấm Mua' : 'Vị trí bị vướng, hãy kéo bàn sang chỗ khác') : placing.slot >= 0 ? 'Ô đã chọn: số ' + (placing.slot + 1) : free ? 'Chạm vào sân vườn để đặt tự do, hoặc chọn một ô xanh trong quán' : 'Hết chỗ, hãy mở rộng quán'}</span>
         <button class="btn" id="pRot" ${placing.slot >= 0 ? '' : 'disabled'}>Xoay 90°</button>
         <button class="btn pri" id="pBuy" ${can ? '' : 'disabled'}>${it ? 'Mua · ' + fmt(it.price) : 'Mua'}</button>
@@ -6491,9 +6565,10 @@ function renderShop() {
     const g = document.createElement('div'); g.className = 'grid';
     SHOP.machines.forEach((it, idx) => {
       if (su && it.id !== 'fridge') return;
+      if (it.id === 'fridge' && S.fridge) return;
       let owned, lock = lockedLv(it.lvl), reason = '';
       if (it.up) { owned = S[it.id]; if (!DEV() && it.needM && S.machines < it.needM) { lock = true; reason = 'Cần có máy espresso'; } }
-      else { const n = idx + 1; owned = S.machines >= n; if (!DEV() && S.machines < it.need) { lock = true; reason = 'Cần mua máy cấp trước'; } }
+      else { const n = idx + 1; owned = S.machines >= n; if (!DEV() && S.machines < it.need) { lock = true; reason = 'Cần sở hữu ' + MACHINE_NAMES[it.need]; } }
       const label = owned ? 'Đã sở hữu' : reason || (lock ? `Cần cấp ${it.lvl}` : 'Mua');
       g.appendChild(itemCard(it, {locked:lock && !owned, disabled:owned || lock || poor(it.price), label,
         onBuy:() => buy(it.price, () => { if (it.up) S[it.id] = true; else { S.machines = idx + 1; } buildMachine(); buildPhin(); renderIngs(); if (it.id === 'pastry') { if (!S.decor.includes('pastry')) S.decor.push('pastry'); syncDecor(); renderIngs(); } },
@@ -6538,12 +6613,12 @@ function renderShop() {
 
 /* ----- 3 nút nổi xem trước trong cửa hàng ----- */
 function grpAnchor(grp) {
-  try { const b = _bb.setFromObject(grp); if (!isFinite(b.max.y + b.min.x)) return null; return V((b.min.x + b.max.x) / 2, Math.min(b.max.y, 3.2) + .1, (b.min.z + b.max.z) / 2); } catch (e) { return null; }
+  try { const b = _bb.setFromObject(grp); if (!isFinite(b.max.y + b.min.x)) return null; return V((b.min.x + b.max.x) / 2, Math.min(b.max.y, 4.2) + .6, (b.min.z + b.max.z) / 2); } catch (e) { return null; }
 }
 function pvTweak(kind) {
   const id = decorPrev; if (!id) return;
   const isRug = !!RUGDEF[id], cfg = DECO_CFG[id] || {}, o = decoOpt(id); S.deco = S.deco || {}; S.rugs = S.rugs || {};
-  if (kind === 'rot') { if (!decoCanRot(id)) return; S.deco[id] = Object.assign({}, S.deco[id] || {}, {rot:((o.rot || 0) + 1) % (isRug ? 2 : WALL_SNAP.has(id) ? 3 : 4)}); }
+  if (kind === 'rot') { if (!decoCanRot(id)) return; S.deco[id] = Object.assign({}, S.deco[id] || {}, (WALL_SNAP.has(id) ? wallCycle(id) : {rot:((o.rot || 0) + 1) % (isRug ? 2 : 4)})); }
   else if (kind === 'col') {
     if (isRug) { const ro = rugOpt(id), i = RUG_COLS.indexOf(ro.c); S.rugs[id] = Object.assign({c:ro.c, p:ro.p}, S.rugs[id] || {}, {c:RUG_COLS[(i + 1) % RUG_COLS.length]}); }
     else if (cfg.col) { const cur = o.c || cfg.col[1], i = DECO_PALETTE.indexOf(cur); S.deco[id] = Object.assign({}, S.deco[id] || {}, {c:DECO_PALETTE[(i + 1) % DECO_PALETTE.length]}); } else return;
@@ -6633,6 +6708,7 @@ function buyTable() {
   if (GARDEN_ONLY_T.has(it.id) && !placing.free) { toast('Chỉ có thể đặt ở sân vườn.', 1); return; }
   if (lockedLv(it.lvl)) { toast(`Cần đạt cấp ${it.lvl} để mua ${it.n}.`, 1); return; }
   if (poor(it.price)) { toast('Không đủ tiền.', 1); return; }
+  if (!SLOTS[placing.slot].gar && SLOTS.filter((s, k) => !s.gar && S.tables[k]).length >= (S.expand ? 12 : 8)) { toast('Quán đã đủ số bàn tối đa. Hãy cất bớt bàn vào kho trước khi đặt thêm.', 1); return; }
   if (!DEV()) { S.money -= it.price; if (!S.setup) S.dayStats.invest = (S.dayStats.invest || 0) + it.price; }
   S.tables[placing.slot] = {type:it.id, rot:placing.rot};
   if (placing.free) { const sl = SLOTS[placing.slot]; S.tables[placing.slot].x = placing.fx; S.tables[placing.slot].z = placing.fz; sl.x = placing.fx; sl.z = placing.fz; } else placeFree(placing.slot);
@@ -6910,7 +6986,7 @@ function invAnchor() {
     if (!grp) return null;
     const b = _bb.setFromObject(grp);
     if (!isFinite(b.max.y + b.min.x)) return null;
-    return V((b.min.x + b.max.x) / 2, Math.min(b.max.y, 3.2) + .1, (b.min.z + b.max.z) / 2);
+    return V((b.min.x + b.max.x) / 2, Math.min(b.max.y, 4.2) + .6, (b.min.z + b.max.z) / 2);
   } catch (e) { return null; }
 }
 let invPtSet = false;
@@ -6971,7 +7047,7 @@ function ibShow() {
 }
 function ibRot() {
   const sel = invSel; if (!sel) return;
-  if (sel.k === 'd') { const id = sel.id, o = decoOpt(id), r = ((o.rot || 0) + 1) % (RUGDEF[id] ? 2 : WALL_SNAP.has(id) ? 3 : 4); S.deco = S.deco || {}; S.deco[id] = Object.assign({}, S.deco[id] || {}, {rot:r}); rebuildDeco(id); beep(480, .05); invDirty = true; updateInvBar(true); return; }
+  if (sel.k === 'd') { const id = sel.id, o = decoOpt(id), r = ((o.rot || 0) + 1) % (RUGDEF[id] ? 2 : 4); S.deco = S.deco || {}; S.deco[id] = Object.assign({}, S.deco[id] || {}, WALL_SNAP.has(id) ? wallCycle(id) : {rot:r}); rebuildDeco(id); beep(480, .05); invDirty = true; updateInvBar(true); return; }
   const t = S.tables[sel.i] || (S.tableStore || [])[clamp(invStoreSel, 0, Math.max(0, (S.tableStore || []).length - 1))];
   if (!t) return; t.rot = t.rot ? 0 : 1; syncTables(); beep(480, .05); invDirty = true; updateInvBar(true);
 }
@@ -7069,10 +7145,11 @@ async function goLandscape(toggle) {
   const o = screen.orientation; if (!o || !o.lock) throw 0;
   await o.lock(toggle ? (o.type.indexOf('landscape') === 0 ? 'portrait' : 'landscape') : 'landscape');
 }
-function autoLandscape() {
+function autoLandscape() {   // vào game: bật toàn màn hình (máy tính và điện thoại), điện thoại thử khóa xoay ngang
   try {
-    if (!matchMedia('(pointer:coarse)').matches || innerHeight <= innerWidth || Math.min(screen.width, screen.height) > 820) return;
-    goLandscape(false).catch(() => {});
+    const el = document.documentElement, touch = matchMedia('(pointer:coarse)').matches;
+    const fs = (!document.fullscreenElement && el.requestFullscreen) ? el.requestFullscreen().catch(() => {}) : Promise.resolve();
+    if (touch) fs.then(() => { const o = screen.orientation; if (o && o.lock) return o.lock('landscape'); throw 0; }).catch(() => { if (innerHeight > innerWidth) { try { toast('Hãy xoay ngang điện thoại để chơi thoải mái hơn.'); } catch (e) {} } });
   } catch (e) {}
 }
 function startNewGame() {
@@ -7116,9 +7193,10 @@ function renderBaristaDock() {
       <label class="fld">Tuổi<input type="number" id="bAge" min="16" max="70" inputmode="numeric"></label>
       <label class="fld">Chiều cao (cm)<input type="number" id="bHt" min="140" max="200" inputmode="numeric"></label>
       <div class="fld">Giới tính<div class="seg"><button class="tab" data-bg="f" aria-selected="${d.gender === 'f'}">Nữ</button><button class="tab" data-bg="m" aria-selected="${d.gender === 'm'}">Nam</button></div></div>
-      <div class="fld span2">Kiểu tóc<div class="outs2">${HAIRSTYLES.map(h => `<button class="out" data-bs="${h.id}" aria-pressed="${d.hairStyle === h.id}">${h.n}</button>`).join('')}</div></div>
+      <div class="fld span2">Kiểu tóc<div class="outs2">${hsFor(d.gender).map(h => `<button class="out" data-bs="${h.id}" aria-pressed="${d.hairStyle === h.id}">${h.n}</button>`).join('')}</div></div>
       <div class="fld span2">Phụ kiện (bấm để bật/tắt, chọn nhiều món)<div class="outs2">${XS_LIST.map(([k, n]) => `<button class="out" data-bx="${k}" aria-pressed="${!!(d.xs && d.xs[k])}">${n}</button>`).join('')}</div></div>
       <div class="fld span2">Màu tóc<div class="row"><input type="color" id="bHair" value="${d.hair}" aria-label="Chọn màu tóc tùy ý" style="width:56px;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:2px">${HAIRS.map(h => `<button class="sw2" data-bh="${h}" aria-label="Màu tóc ${h}" aria-pressed="${d.hair === h}" style="background:${h}"></button>`).join('')}</div></div>
+      <div class="fld span2">Màu tạp dề<div class="row">${APRONS.map(h => `<button class="sw2" data-ba="${h}" aria-label="Tạp dề ${APRON_N[h]}" title="${APRON_N[h]}" aria-pressed="${d.apron === h}" style="background:${h}"></button>`).join('')}<span class="hint" style="margin:0">${APRON_N[d.apron] || ''}</span></div></div>
       <div class="fld span2">Màu da<div class="row"><input type="color" id="bSkin" value="${d.skin}" aria-label="Chọn màu da tùy ý" style="width:56px;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:2px">${SKIN_SUG.map(h => `<button class="sw2" data-bk="${h}" aria-label="Màu da ${h}" aria-pressed="${d.skin === h}" style="background:${h}"></button>`).join('')}</div></div>
     </div></div>
     <div class="row" style="justify-content:space-between"><button class="btn" id="dBack">Quay lại</button><button class="btn pri" id="dNext">Thiết kế quán</button></div>`);
@@ -7131,9 +7209,10 @@ function renderBaristaDock() {
   $('#bAge').onchange = e => { d.age = clamp(Math.round(+e.target.value) || d.age, 16, 70); e.target.value = d.age; S.barista.age = d.age; updateBPrev(); };
   $('#bHt').oninput = e => { const v = Math.round(+e.target.value); if (v >= 140 && v <= 200) { d.height = v; applyBaristaDraft(); updateBPrev(); } };
   $('#bHt').onchange = e => { d.height = clamp(Math.round(+e.target.value) || d.height, 140, 200); e.target.value = d.height; applyBaristaDraft(); updateBPrev(); };
-  dock.querySelectorAll('[data-bg]').forEach(b => b.onclick = () => { d.gender = b.dataset.bg; if (!d.named) d.name = pick(NAMES[d.gender]); renderBaristaDock(); });
+  dock.querySelectorAll('[data-bg]').forEach(b => b.onclick = () => { d.gender = b.dataset.bg; if (!d.named) d.name = pick(NAMES[d.gender]); if (!hsFor(d.gender).some(h => h.id === d.hairStyle)) d.hairStyle = 'short'; renderBaristaDock(); });
   dock.querySelectorAll('[data-bx]').forEach(b => b.onclick = () => { d.xs = Object.assign({}, d.xs); d.xs[b.dataset.bx] = !d.xs[b.dataset.bx]; renderBaristaDock(); });
   dock.querySelectorAll('[data-bs]').forEach(b => b.onclick = () => { d.hairStyle = b.dataset.bs; renderBaristaDock(); });
+  dock.querySelectorAll('[data-ba]').forEach(b => b.onclick = () => { d.apron = b.dataset.ba; renderBaristaDock(); });
   dock.querySelectorAll('[data-bh]').forEach(b => b.onclick = () => { d.hair = b.dataset.bh; renderBaristaDock(); });
   $('#bHair').oninput = e => { d.hair = e.target.value; updateBPrev(); applyBaristaDraft(); };
   dock.querySelectorAll('[data-bk]').forEach(b => b.onclick = () => { d.skin = b.dataset.bk; renderBaristaDock(); });
@@ -7164,7 +7243,7 @@ function continueGame() {
   resetRuntime(); S = Object.assign(newState(sv.name, sv.colors), sv); S.colors = Object.assign({}, PRESETS[0], sv.colors); S.setup = false;
   if (S.decor && S.decor.indexOf('lamp_wicker') >= 0) { S.decor = S.decor.filter(x => x !== 'lamp_wicker'); S.money += 3600000; }
   S.tableStore = Array.isArray(S.tableStore) ? S.tableStore : []; S.tables = (S.tables || []).slice();
-  { const GONE = {g_lantern4:1200000, g_bamboo:1400000, g_shishi:2200000, g_rock:1800000, g_cart:2000000, g_firepit:2800000, g_maple:2600000}, TG = {gzen:3200000, grattan:5200000, gbistro:1900000, picnic:1200000, sq4:1400000, oval:1900000, long6:2200000, booth:3200000};
+  { const GONE = {g_lantern4:1200000, g_bamboo:1400000, g_shishi:2200000, g_rock:1800000, g_cart:2000000, g_firepit:2800000, g_maple:2600000}, TG = {round:1300000, gzen:3200000, grattan:5200000, gbistro:1900000, picnic:1200000, sq4:1400000, oval:1900000, long6:2200000, booth:3200000};
     if (S.decor) S.decor = S.decor.filter(x => { if (GONE[x]) { S.money += GONE[x]; return false; } const gl4 = /^g_lantern4_\d+$/.test(x); if (gl4) { S.money += 1200000; return false; } const gm = /^(g_menu|g_hedge|g_hydrangea)(_\d+)?$/.exec(x); if (gm) { S.money += gm[1] === 'g_menu' ? 1000000 : 1500000; return false; } const g2 = /^(g_orbs|g_hammock|g_ft_bamboo|g_m_bench|g_m_boulder|g_m_lounger|g_m_rill|g_m_pergola|g_gr_bougtree|g_lounge|g_rattanswing|g_stepslab|g_daybed|g_reflect|g_firebowl|g_parasol|pl_jpine|pl_jmaple|pl_jsakura|g_gr_fern|g_md_topiary|g_md_corten|g_md_kitchen|g_md_firetable|g_md_cairn|md_neon|md_pendant|md_shelf|md_armchair|md_menu)(_\d+)?$/.exec(x); if (g2) { S.money += ({g_orbs:1900000, g_hammock:2200000, g_ft_bamboo:2000000, g_m_bench:2200000, g_m_boulder:1800000, g_m_lounger:2800000, g_m_rill:3400000, g_m_pergola:5200000, g_gr_bougtree:3400000, g_gr_fern:1500000, g_md_topiary:2400000, g_md_corten:3000000, g_md_kitchen:5600000, g_md_firetable:3600000, g_md_cairn:1800000, md_neon:2400000, md_pendant:3200000, md_shelf:3800000, md_armchair:4400000, md_menu:1800000, g_lounge:3400000, g_rattanswing:4400000, g_stepslab:900000, g_daybed:2900000, g_reflect:3300000, g_firebowl:3600000, g_parasol:2600000, pl_jpine:1000000, pl_jmaple:1000000, pl_jsakura:1000000})[g2[1]]; return false; } return true; });
     S.tables = S.tables.map(t => { if (t && TG[t.type]) { S.money += TG[t.type]; return null; } return t; });
     S.tableStore = S.tableStore.filter(t => { if (t && TG[t.type]) { S.money += TG[t.type]; return false; } return true; }); }
@@ -7176,7 +7255,7 @@ function continueGame() {
 
 /* ================= NHÂN SỰ ================= */
 const BARISTA_SLOTS = [{lvl:7}, {lvl:12}];
-const STAFF_SLOTS = [{lvl:3}, {lvl:7}, {lvl:12}];
+const STAFF_SLOTS = [{lvl:3}, {lvl:7}];
 let fireArm = null, decorCat = 'all', gardenCat = 'all';
 const GCATS = [['all', 'Tất cả'], ['jp', 'Vườn Nhật Bản'], ['dl', 'Vườn Đà Lạt'], ['relax', 'Vườn thư giãn'], ['modern', 'Vườn hiện đại']];
 const DECOR_CATS = [['all', 'Tất cả'], ['plant', 'Cây cảnh'], ['rug', 'Thảm'], ['lamp', 'Đèn'], ['shelf', 'Kệ tủ'], ['wall', 'Đồ treo tường'], ['other', 'Khác']];
@@ -7191,7 +7270,7 @@ function rollLook(d) {
   d.height = d.gender === 'f' ? 155 + Math.floor(Math.random() * 16) : 165 + Math.floor(Math.random() * 18);
   d.skin = pick(SKIN);
 }
-const APRONS = ['#7a4a2e', '#1c1c20', '#2a5a58', '#c24a3a', '#d9b98c', '#3b4a8a', '#7a3a6a', '#f2efe8'];
+const APRONS = ['#7a4a2e', '#d9c3a0', '#8d8f93', '#1c1c20', '#1f2b4a', '#4a7a4f'], APRON_N = {'#7a4a2e':'Nâu', '#d9c3a0':'Be', '#8d8f93':'Xám', '#1c1c20':'Đen', '#1f2b4a':'Xanh đen', '#4a7a4f':'Xanh lá'};
 const DICE3D = '<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 3l11 6-11 6-11-6z" fill="#fff7e4" stroke="#7a5a3a" stroke-width="1.4" stroke-linejoin="round"/><path d="M5 9l11 6v13L5 21z" fill="#e3d4b4" stroke="#7a5a3a" stroke-width="1.4" stroke-linejoin="round"/><path d="M27 9l-11 6v13l11-6z" fill="#c9b48e" stroke="#7a5a3a" stroke-width="1.4" stroke-linejoin="round"/><circle cx="16" cy="9" r="1.5" fill="#3a2418"/><circle cx="9.5" cy="15.5" r="1.4" fill="#3a2418"/><circle cx="12.5" cy="22" r="1.4" fill="#3a2418"/><circle cx="20" cy="18.5" r="1.4" fill="#3a2418"/><circle cx="23.5" cy="21" r="1.4" fill="#3a2418"/><circle cx="21.7" cy="23.8" r="1.4" fill="#3a2418"/></svg>';
 let hireOpen = null;
 function freshDraft(gender) { const d = {name:pick(NAMES[gender]), named:false, gender, outfit:0, hair:pick(HAIRS.slice(0, 4)), apron:OUTFITS[0].apron}; rollLook(d); return d; }
@@ -7202,12 +7281,14 @@ function hairBack(st, c) {
   if (st === 'long') return `<path d="M25 46c0-24 10-32 23-32s23 8 23 32v28H25z" fill="${c}"/>`;
   if (st === 'ponytail') return `<path d="M60 34c20 2 24 24 12 42-3-15-8-23-14-27z" fill="${c}"/>`;
   if (st === 'bun') return `<circle cx="48" cy="12" r="12" fill="${c}"/>`;
+  if (st === 'quiff') return `<ellipse cx="54" cy="19" rx="15" ry="10" fill="${c}"/>`;
+  if (st === 'spiky') return `<path d="M28 36l-2-16 10 8 4-14 8 10 8-10 4 14 10-8-2 16z" fill="${c}"/>`;
   if (st === 'curly') return [[28, 30], [38, 20], [50, 17], [62, 20], [70, 30], [24, 44], [72, 44]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="${c}"/>`).join('');
   return '';
 }
 function avatarSvg(o, size) {
   const xs = o.xs || {}, out = (o.bar ? BAR_OUTFITS : OUTFITS)[o.outfit || 0], st = o.hairStyle || (o.gender === 'f' ? 'long' : 'short');
-  const top = st === 'short' ? 'M30 41c-2-16 8-25 18-25s20 9 18 25c-4-9-10-13-18-13s-14 4-18 13z' : 'M30 43c0-17 8-27 18-27s18 10 18 27c-4-11-10-15-18-15s-14 4-18 15z';
+  const top = (st === 'short' || st === 'crew' || st === 'undercut' || st === 'quiff' || st === 'spiky' || st === 'sidepart') ? 'M30 41c-2-16 8-25 18-25s20 9 18 25c-4-9-10-13-18-13s-14 4-18 13z' : 'M30 43c0-17 8-27 18-27s18 10 18 27c-4-11-10-15-18-15s-14 4-18 15z';
   return `<svg viewBox="0 0 96 96" width="${size}" height="${size}" role="img" aria-label="Ảnh đại diện" style="flex:none;border-radius:16px"><rect width="96" height="96" fill="#4a362b"/>
     ${hairBack(st, o.hair)}
     <path d="M12 96c0-19 15-27 36-27s36 8 36 27z" fill="${out.shirt}"/>
@@ -7228,7 +7309,7 @@ const hireHtml = (p, dr, fee, outfits, label) => `<div class="row" style="align-
   <div class="fld">Tên<div class="row" style="flex-wrap:nowrap"><input type="text" id="${p}Name" maxlength="14" style="flex:1;min-width:0"><button class="btn diceb" id="${p}Roll" type="button" title="Đổi ngẫu nhiên (tên, giới tính, trang phục, tạp dề, màu tóc...)" aria-label="Đổi ngẫu nhiên">${DICE3D}</button></div></div>
   <div class="fld">Giới tính<div class="seg"><button class="tab" data-${p}g="f" aria-selected="${dr.gender === 'f'}">Nữ</button><button class="tab" data-${p}g="m" aria-selected="${dr.gender === 'm'}">Nam</button></div></div>
   <div class="fld">Trang phục<div class="outs">${outfits.map((o, i) => `<button class="out" data-${p}o="${i}" aria-pressed="${dr.outfit === i}"><i style="background:${o.shirt}"></i>${o.n}</button>`).join('')}</div></div>
-  <div class="fld">Màu tạp dề<div class="row"><button class="sw2 none" data-${p}a="none" aria-label="Không đeo tạp dề" title="Không tạp dề" aria-pressed="${dr.apron === null}"></button>${APRONS.map(h => `<button class="sw2" data-${p}a="${h}" aria-label="Tạp dề ${h}" aria-pressed="${dr.apron === h}" style="background:${h}"></button>`).join('')}<input type="color" id="${p}Apron" value="${dr.apron || '#7a4a2e'}" aria-label="Chọn màu tạp dề tùy ý" style="width:44px;height:26px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:2px"></div></div>
+  <div class="fld">Màu tạp dề<div class="row"><button class="sw2 none" data-${p}a="none" aria-label="Không đeo tạp dề" title="Không tạp dề" aria-pressed="${dr.apron === null}"></button>${APRONS.map(h => `<button class="sw2" data-${p}a="${h}" aria-label="Tạp dề ${APRON_N[h]}" title="${APRON_N[h]}" aria-pressed="${dr.apron === h}" style="background:${h}"></button>`).join('')}<input type="color" id="${p}Apron" value="${dr.apron || '#7a4a2e'}" aria-label="Chọn màu tạp dề tùy ý" style="width:44px;height:26px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:2px"></div></div>
   <div class="fld">Màu tóc<div class="row"><input type="color" id="${p}Hair" value="${dr.hair}" aria-label="Chọn màu tóc tùy ý" style="width:56px;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:2px">${HAIRS.map(h => `<button class="sw2" data-${p}h="${h}" aria-label="Màu tóc ${h}" aria-pressed="${dr.hair === h}" style="background:${h}"></button>`).join('')}</div></div>
   <div class="row"><button class="btn pri" id="${p}Hire">${label} · ${fmt(fee)}/ngày</button></div></div></div>`;
 function wireHire(sh, p, dr, outfits, again, onHire, onBack) {
@@ -7267,25 +7348,25 @@ function renderStaff() {
       return;
     }
   }
-  const cards = S.staff.map((d, i) => `<div class="card"><div class="row" style="flex-wrap:nowrap">${avatarSvg(d, 72)}<div style="min-width:0"><b style="font:800 17px var(--font-d)">${esc(d.name)}</b><p>${infoLine(d)}</p><p>${OUTFITS[d.outfit].n}</p></div></div>
+  const cards = S.staff.map((d, i) => `<div class="card"><div class="row" style="flex-wrap:nowrap">${avatarSvg(d, 72)}<div style="min-width:0"><b style="font:800 17px var(--font-d)">${esc(d.name)}</b> <span class="tag">Phục vụ</span><p>${infoLine(d)}</p><p>${OUTFITS[d.outfit].n}</p></div></div>
     <div class="row"><span class="lbl">Tốc độ</span><span class="pips">${[1, 2, 3].map(k => `<i class="${k <= d.spd ? 'on' : ''}"></i>`).join('')}</span></div>
     <button class="btn" data-up="${i}" ${d.spd >= MAX_SPD || S.money < upCost(d) ? 'disabled' : ''}>${d.spd >= MAX_SPD ? 'Tốc độ tối đa' : `Nâng tốc độ · ${fmt(upCost(d))}`}</button><button class="btn danger sm" data-fire="w${i}">${fireArm === 'w' + i ? 'Bấm lần nữa để cho nghỉ' : 'Cho nghỉ việc'}</button><p class="hint">Lương ${fmt(WAGE_W)}/ngày</p></div>`).join('');
   const slots = STAFF_SLOTS.map((s, i) => `<span class="tag">Phục vụ ${i + 1} (${i < n ? 'đã tuyển' : lv >= s.lvl ? 'có thể tuyển' : 'có thể tuyển ở cấp ' + s.lvl})</span>`).join('');
-  const bslots = BARISTA_SLOTS.map((s, i) => `<span class="tag">Barista ${i + 1} (${i < nb ? 'đã thuê' : lv >= s.lvl ? 'có thể thuê' : 'có thể thuê ở cấp ' + s.lvl})</span>`).join('');
+  const bslots = BARISTA_SLOTS.map((s, i) => `<span class="tag">Barista chuyên nghiệp ${i + 1} (${i < nb ? 'đã thuê' : lv >= s.lvl ? 'có thể thuê' : 'có thể thuê ở cấp ' + s.lvl})</span>`).join('');
   const B = S.barista;
   const baristaCard = `<div class="card"><div class="row" style="flex-wrap:nowrap">${avatarSvg(B, 72)}<div style="min-width:0"><b style="font:800 17px var(--font-d)">${esc(B.name)}</b> <span class="tag">Chủ quán</span><p>${infoLine(B)}</p><p>${hsName(B.hairStyle)}</p></div></div>
     <p class="hint">Tự pha và đưa nước cho khách mang đi.</p></div>`;
-  const bcards = S.baristas.map((d, i) => `<div class="card"><div class="row" style="flex-wrap:nowrap">${avatarSvg(d, 72)}<div style="min-width:0"><b style="font:800 17px var(--font-d)">${esc(d.name)}</b> <span class="tag">Barista</span><p>${infoLine(d)}</p><p>${BAR_OUTFITS[d.outfit || 0].n}</p></div></div><p class="hint">Tự pha các order theo thứ tự. Lương ${fmt(WAGE_B)}/ngày.</p><button class="btn danger sm" data-fire="b${i}">${fireArm === 'b' + i ? 'Bấm lần nữa để cho nghỉ' : 'Cho nghỉ việc'}</button></div>`).join('');
+  const bcards = S.baristas.map((d, i) => `<div class="card"><div class="row" style="flex-wrap:nowrap">${avatarSvg(d, 72)}<div style="min-width:0"><b style="font:800 17px var(--font-d)">${esc(d.name)}</b> <span class="tag">Barista chuyên nghiệp</span><p>${infoLine(d)}</p><p>${BAR_OUTFITS[d.outfit || 0].n}</p></div></div><p class="hint">Tự pha các order theo thứ tự. Lương ${fmt(WAGE_B)}/ngày.</p><button class="btn danger sm" data-fire="b${i}">${fireArm === 'b' + i ? 'Bấm lần nữa để cho nghỉ' : 'Cho nghỉ việc'}</button></div>`).join('');
   let form;
   if (n >= STAFF_SLOTS.length) form = '<p class="hint">Bạn đã tuyển đủ nhân viên phục vụ.</p>';
   else if (lv < STAFF_SLOTS[n].lvl) form = '';
   else form = `<div class="row"><button class="btn pri hirebtn" id="openW">+ Thuê nhân viên phục vụ · ${fmt(WAGE_W)}/ngày</button></div>`;
   let bform;
-  if (nb >= BARISTA_SLOTS.length) bform = '<p class="hint">Bạn đã thuê đủ barista.</p>';
+  if (nb >= BARISTA_SLOTS.length) bform = '<p class="hint">Bạn đã thuê đủ barista chuyên nghiệp.</p>';
   else if (lv < BARISTA_SLOTS[nb].lvl) bform = '';
-  else bform = `<div class="row"><button class="btn pri hirebtn" id="openQ">+ Thuê barista · ${fmt(WAGE_B)}/ngày</button></div>`;
+  else bform = `<div class="row"><button class="btn pri hirebtn" id="openQ">+ Thuê barista chuyên nghiệp · ${fmt(WAGE_B)}/ngày</button></div>`;
   sh.innerHTML = `<div class="row"><h2 style="flex:1">Nhân sự</h2><span class="lbl">Tài khoản</span><span class="money">${fmt(S.money)}</span><button class="btn" id="staffClose">Đóng</button></div>
-    <h3>Barista tự động (${nb}/${BARISTA_SLOTS.length})</h3><p class="hint y">Barista tự động pha các order theo thứ tự. Nhân viên barista chuyên nghiệp sẽ tăng tỉ lệ tip của khách.</p><div class="row">${bslots}</div>${nb ? `<div class="grid">${bcards}</div>` : ''}${bform}
+    <h3>Barista chuyên nghiệp (${nb}/${BARISTA_SLOTS.length})</h3><p class="hint y">Barista sẽ tự động pha các order theo thứ tự. Mỗi nhân viên barista chuyên nghiệp tăng tỉ lệ tip của khách thêm 5%.</p><div class="row">${bslots}</div>${nb ? `<div class="grid">${bcards}</div>` : ''}${bform}
     <h3>Nhân viên phục vụ (${n}/${STAFF_SLOTS.length})</h3><p class="hint y">Nhân viên phục vụ sẽ tự động bưng nước ra bàn cho khách sau khi pha chế đúng order.</p><div class="row">${slots}</div>${n ? `<div class="grid">${cards}</div>` : ''}${form}`;
   $('#staffClose').onclick = () => closeModal('#mStaff');
   sh.querySelectorAll('[data-up]').forEach(b => b.onclick = () => {
@@ -7329,7 +7410,7 @@ function renderApp() {
         </div>
       <div class="card"><div class="row"><b style="font:800 17px var(--font-d);flex:1">Chỉ số quán</b></div>
         <div class="frow"><span>Cấp quán</span><b>${level()}</b><small>${S.served.toLocaleString('vi-VN')} ly đã bán</small></div>
-        <div class="frow"><span>Tỉ lệ khách tip</span><b>${Math.round(tipChance(null) * 100)}%</b><small>Tăng nhờ bàn đẹp, đồ trang trí, máy móc, nhân viên và đánh giá tốt</small></div></div>`;
+        <div class="frow"><span>Tỉ lệ khách tip</span><b>${Math.round(tipChance(null) * 100)}%${tipExtra(null) > .0005 ? ` (+${String(+(tipExtra(null) * 100).toFixed(1)).replace('.', ',')}% tiền tip)` : ''}</b><small>Tăng nhờ bàn đẹp, đồ trang trí, máy móc, nhân viên và đánh giá tốt</small></div></div>`;
   } else if (appTab === 'rev') {
     const cnt = [5, 4, 3, 2, 1].map(k => S.reviews.filter(x => x.stars === k).length), tot = Math.max(1, S.reviews.length);
     body = `<div class="row" style="flex-wrap:nowrap;gap:14px"><div class="big" style="font-size:40px;line-height:1">${n ? avg.toFixed(1).replace('.', ',') : '–'}</div><div style="flex:1"><div class="dist">${[5, 4, 3, 2, 1].map((k, i) => `<span>${k}★</span><div class="bar"><i style="width:${cnt[i] / tot * 100}%;background:#f5b82e"></i></div><span>${cnt[i]}</span>`).join('')}</div></div></div>`;
@@ -7379,6 +7460,7 @@ function renderSettings(inGame) {
   sh.innerHTML = `<div class="row"><h2 style="flex:1">Cài đặt</h2><button class="btn" id="setClose">Đóng</button></div>
     <div class="setrow"><label class="sw-l"><input type="checkbox" role="switch" id="cMusic" ${CFG.music ? 'checked' : ''}><span class="sw-t"></span><span>Nhạc nền</span></label><input type="range" id="vMusic" min="0" max="100" value="${Math.round(CFG.mv * 100)}" aria-label="Âm lượng nhạc nền"></div>
     <div class="setrow"><label class="sw-l"><input type="checkbox" role="switch" id="cSfx" ${CFG.sfx ? 'checked' : ''}><span class="sw-t"></span><span>Hiệu ứng âm thanh</span></label><input type="range" id="vSfx" min="0" max="100" value="${Math.round(CFG.sv * 100)}" aria-label="Âm lượng hiệu ứng"></div>
+    <div class="setrow"><label class="sw-l"><input type="checkbox" role="switch" id="cWall" ${CFG.hideWall ? 'checked' : ''}><span class="sw-t"></span><span>Ẩn tường</span></label><span class="hint" style="margin:0">Ẩn bức tường kính phía trước quán.</span></div>
     <div class="row" style="align-items:center;flex-wrap:wrap"><span class="hint" style="margin:0 6px 0 0">Chất lượng đồ họa</span>${['Thấp', 'Vừa', 'Cao'].map((n, i) => `<button class="btn ${qLevel() === i ? 'pri' : ''}" id="gQ${i}">${n}</button>`).join('')}</div>
     <div class="row"><button class="btn" id="testSfx">Nghe thử hiệu ứng</button><button class="btn" id="gRot" title="Toàn màn hình"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M18.5 12h.01"/></svg>Toàn màn hình</button></div>
     <h3>Developer</h3>${DEV() ? '<div class="row"><span class="hint" style="flex:1">Developer mode đang bật: mua, nâng cấp và đặt mọi vật phẩm không cần tiền, không cần đủ cấp.</span><button class="btn" id="devLv">+1 cấp</button><button class="btn" id="devOff">Tắt</button></div>' : '<div class="row"><input type="password" id="devPw" inputmode="numeric" placeholder="Mật mã" autocomplete="off" style="flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--fg)"><button class="btn" id="devOn">Bật Developer mode</button></div><p class="hint" id="devMsg"></p>'}
@@ -7387,6 +7469,7 @@ function renderSettings(inGame) {
   $('#cMusic').onchange = e => { CFG.music = e.target.checked; saveCfg(); applyAudioCfg(); };
   $('#vMusic').oninput = e => { CFG.mv = e.target.value / 100; saveCfg(); if (CFG.music) applyAudioCfg(); };
   $('#cSfx').onchange = e => { CFG.sfx = e.target.checked; saveCfg(); };
+  $('#cWall').onchange = e => { CFG.hideWall = e.target.checked; saveCfg(); applyWall(); };
   $('#vSfx').oninput = e => { CFG.sv = e.target.value / 100; saveCfg(); };
   if ($('#devOn')) $('#devOn').onclick = () => { if ($('#devPw').value === '2712') { CFG.dev = true; saveCfg(); renderSettings(inGame); if (inGame) { refreshHud(); } } else $('#devMsg').textContent = 'Sai mật mã.'; };
   if ($('#devLv')) $('#devLv').onclick = () => { if (level() >= LV.length) { toast('Đã đạt cấp tối đa.', 1); return; } S.served = Math.max(S.served, LV[level()]); refreshHud(); renderIngs(); save(); toast('Developer: lên cấp ' + level() + '.'); };
@@ -7434,11 +7517,12 @@ document.addEventListener('pointerdown', () => applyAudioCfg(), {once:true});
 
 
 /* ================= BARISTA (NGƯỜI CHƠI) ================= */
-const HAIRSTYLES = [{id:'short', n:'Tóc ngắn'}, {id:'long', n:'Tóc dài'}, {id:'ponytail', n:'Tóc đuôi ngựa'}, {id:'bun', n:'Tóc búi'}, {id:'curly', n:'Tóc xoăn'}];
+const HAIRSTYLES = [{id:'short', n:'Tóc ngắn'}, {id:'long', n:'Tóc dài'}, {id:'ponytail', n:'Tóc đuôi ngựa'}, {id:'bun', n:'Tóc búi'}, {id:'curly', n:'Tóc xoăn'}, {id:'sidepart', n:'Tóc rẽ ngôi', m:1}, {id:'crew', n:'Tóc húi cua', m:1}, {id:'undercut', n:'Tóc undercut', m:1}, {id:'quiff', n:'Tóc vuốt dựng', m:1}, {id:'spiky', n:'Tóc nhím', m:1}];
+const hsFor = g => HAIRSTYLES.filter(h => !h.m || g === 'm');
 const hsName = id => (HAIRSTYLES.find(h => h.id === id) || HAIRSTYLES[0]).n;
 let bdraft = null;
 function newBaristaDraft() {
-  const g = Math.random() < .5 ? 'f' : 'm', d = {name:pick(NAMES[g]), named:false, gender:g, hairStyle:pick(HAIRSTYLES).id, hair:pick(HAIRS)};
+  const g = Math.random() < .5 ? 'f' : 'm', d = {name:pick(NAMES[g]), named:false, gender:g, hairStyle:pick(hsFor(g)).id, apron:'#7a4a2e', hair:pick(HAIRS)};
   rollLook(d); return d;
 }
 let bPend = false;
@@ -7496,12 +7580,12 @@ function tutExtra(t) { const need = t.ing.slice(); return cup.filter(id => { con
 const q$ = s => [...document.querySelectorAll(s)];
 const TUT = [
   {t:'Chào mừng bạn đến quán!', d:'Mình sẽ hướng dẫn từng bước cách chơi. Thời gian trong ngày đang tạm dừng cho đến khi bạn làm xong hướng dẫn, cứ thong thả nhé.', btn:'Bắt đầu'},
-  {t:'Cửa hàng', ready:() => !$('#mShop').hidden, d:'Bấm vào nút <b>Cửa hàng</b> (túi mua sắm, đang sáng) để mua thêm bàn ghế, máy móc, đồ trang trí và mở rộng quán. Quán lên cấp sẽ mở khóa thêm vật phẩm và nâng cấp.', target:() => q$('#bShop'), btn:'Tiếp'},
-  {t:'Xem trước đồ trong cửa hàng', ready:() => !!decorPrev || !$('#mInv').hidden, d:'Trong <b>Cửa hàng → Trang trí</b>, bấm vào một món để xem trước ngay trên quán. Ba nút nổi phía trên món đồ giúp đổi <b>màu sắc</b>, đổi <b>loại / kiểu</b> và <b>xoay</b>. Hài lòng thì bấm Mua: món đồ sẽ chuyển vào <b>Kho đồ</b>.', target:() => q$('#bShop'), btn:'Tiếp'},
+  {t:'Cửa hàng', ready:() => !$('#mShop').hidden, close:() => $('#mShop').hidden, d:'Bấm vào nút <b>Cửa hàng</b> (túi mua sắm, đang sáng) để mua thêm bàn ghế, máy móc, đồ trang trí và mở rộng quán. Quán lên cấp sẽ mở khóa thêm vật phẩm và nâng cấp.', target:() => q$('#bShop'), btn:'Tiếp'},
+  {t:'Xem trước đồ trong cửa hàng', ready:() => !!decorPrev || !$('#mInv').hidden, close:() => $('#mShop').hidden && $('#mInv').hidden && !decorPrev, d:'Trong <b>Cửa hàng → Trang trí</b>, bấm vào một món để xem trước ngay trên quán. Ba nút nổi phía trên món đồ giúp đổi <b>màu sắc</b>, đổi <b>loại / kiểu</b> và <b>xoay</b>. Hài lòng thì bấm Mua: món đồ sẽ chuyển vào <b>Kho đồ</b>.', target:() => q$('#bShop'), btn:'Tiếp'},
   {t:'Tùy chỉnh đồ trong Kho đồ', d:'Bấm <b>Kho đồ</b> (hình hộp đồ), rồi chọn món trong danh sách hoặc chạm thẳng vào bàn ghế hoặc đồ trang trí trong quán để tùy chỉnh.<br>Bạn cũng có thể bấm giữ rồi <b>kéo thả</b> một món từ ô trong Cửa hàng hoặc Kho đồ ra vị trí mong muốn trên lưới.<br>Đổi màu, đổi kiểu, xoay hoặc di chuyển bằng các nút tương ứng rồi bấm <b>✓</b> để lưu.', target:() => q$('#bInv'), ready:() => !$('#mInv').hidden, btn:'Tiếp'},
-  {t:'Sổ tay công thức', ready:() => !$('#mBook').hidden, d:'Bấm vào nút <b>Sổ tay</b> để xem công thức pha chế của từng món. Món mới sẽ mở khóa khi quán lên cấp hoặc mua máy espresso.', target:() => q$('#bBook'), btn:'Tiếp'},
-  {t:'Nhân sự', ready:() => !$('#mStaff').hidden, d:'Bấm vào <b>Nhân sự</b> để thuê nhân viên phục vụ (bưng nước ra bàn) và barista (tự pha order). Nhân viên được trả lương theo ngày.', target:() => q$('#bStaff'), btn:'Tiếp'},
-  {t:'Go Coffee', ready:() => !$('#mApp').hidden, d:'Bấm vào biểu tượng điện thoại <b>Go Coffee</b> để xem các chỉ số, đánh giá và độ nổi tiếng của quán.<br>Độ nổi tiếng càng cao thì khách càng đông và đơn giao càng nhiều.<br>Giá món tăng thêm 5.000 đ mỗi khi quán đạt độ nổi tiếng 50, 60, 70, 80, 90, 100.', target:() => q$('#bApp'), btn:'Tiếp'},
+  {t:'Sổ tay công thức', ready:() => !$('#mBook').hidden, close:() => $('#mBook').hidden, d:'Bấm vào nút <b>Sổ tay</b> để xem công thức pha chế của từng món. Món mới sẽ mở khóa khi quán lên cấp hoặc mua máy espresso.', target:() => q$('#bBook'), btn:'Tiếp'},
+  {t:'Nhân sự', ready:() => !$('#mStaff').hidden, close:() => $('#mStaff').hidden, d:'Bấm vào <b>Nhân sự</b> để thuê nhân viên phục vụ (bưng nước ra bàn) và barista (tự pha order). Nhân viên được trả lương theo ngày.', target:() => q$('#bStaff'), btn:'Tiếp'},
+  {t:'Go Coffee', ready:() => !$('#mApp').hidden, close:() => $('#mApp').hidden, d:'Bấm vào biểu tượng điện thoại <b>Go Coffee</b> để xem các chỉ số, đánh giá và độ nổi tiếng của quán.<br>Độ nổi tiếng càng cao thì khách càng đông và đơn giao càng nhiều.<br>Giá món tăng thêm 5.000 đ mỗi khi quán đạt độ nổi tiếng 50, 60, 70, 80, 90, 100.', target:() => q$('#bApp'), btn:'Tiếp'},
   {t:'Tài khoản và cấp quán', d:'Đây là <b>tài khoản</b> của bạn và vòng tròn <b>cấp quán</b>: bán đủ ly để lên cấp. Mỗi ngày kéo dài từ 07:00 đến 22:00, hết ngày game tự động lưu.', target:() => q$('#hMoney,#hLvl'), btn:'Tiếp'},
   {id:'first', t:'Khách đầu tiên', d:'Một khách đang bước vào quầy. Hãy chờ khách nói order nhé!', ready:() => !!tutT()},
   {t:'Nghe order của khách', d:() => { const t = tutT(); return t ? `Khách nói: “${esc(t.text)}”<br>Bong bóng chat sẽ tắt sau vài giây. Muốn xem lại, hãy bấm vào khách hoặc dòng order bên trái. Món khách gọi: <b>${esc(t.name)}</b>.` : ''; }, target:() => q$('#tickets .tk'), pos:'bottom', btn:'Tiếp'},
@@ -7521,20 +7605,23 @@ function syncHl(list) { document.querySelectorAll('.tut-hl').forEach(e => { if (
 function coachReset() { const el = coachEl(); el.dataset.dr = ''; el.classList.remove('tm'); el.style.left = el.style.top = el.style.bottom = el.style.right = el.style.transform = ''; }
 function startTutorial() { coachReset(); tut.on = true; tut.i = 0; tut.cust = null; tut.spawned = false; tut.lastD = null; tutRender(); }
 function endTutorial() { S.tutDone = 1; tut.on = false; coachEl().hidden = true; coachReset(); clearHl(); spawnT = Math.max(spawnT, 6); }
-function tutGo(i) { tut.i = Math.min(i, TUT.length - 1); tut.lastD = null; tutRender(); }
+function tutGo(i) { tut.i = Math.min(Math.max(i, 0), TUT.length - 1); tut.lastD = null; tut.armed = false; tutRender(); }
+const tutBackTo = () => { const t = tut.i - 1 === TUT_FIRST ? tut.i - 2 : tut.i - 1; return tut.i > 0 && tut.i <= TUT_FIRST + 3 && t >= 0 ? t : -1; };
 const tutBul = x => String(x).split('<br>').map(l => l.trim()).filter(Boolean).map(l => '• ' + l.replace(/^[-•]\s*/, '')).join('<br>');
 function tutRender() {
   const s = TUT[tut.i], el = coachEl(), d = typeof s.d === 'function' ? s.d() : s.d;
   tut.lastD = d; el.hidden = false; el.classList.toggle('top', s.pos === 'top');
-  el.innerHTML = `<div class="ctop"><b>${s.t}</b><span class="cstep">${tut.i + 1}/${TUT.length}</span></div><p>${tutBul(d)}</p><div class="crow"><button class="btn" id="cSkip">Bỏ qua</button>${s.btn ? `<button class="btn pri" id="cNext">${s.btn}</button>` : '<span class="cwait">Làm theo hướng dẫn để tiếp tục</span>'}</div>`;
+  el.innerHTML = `<div class="ctop"><b>${s.t}</b><span class="cstep">${tut.i + 1}/${TUT.length}</span></div><p>${tutBul(d)}</p><div class="crow"><button class="btn" id="cSkip">Bỏ qua</button>${tutBackTo() >= 0 ? '<button class="btn" id="cBack">Trở lại</button>' : ''}${s.btn ? `<button class="btn pri" id="cNext">${s.btn}</button>` : '<span class="cwait">Làm theo hướng dẫn để tiếp tục</span>'}</div>`;
   $('#cSkip').onclick = endTutorial;
+  if ($('#cBack')) $('#cBack').onclick = () => { const t = tutBackTo(); if (t >= 0) tutGo(t); };
   if (s.btn) $('#cNext').onclick = () => { if (s.last) endTutorial(); else tutGo(tut.i + 1); };
 }
 function tutTick() {
   const s = TUT[tut.i]; if (!s) return;
   if (tut.i === TUT_FIRST && !tut.spawned) { if (spawnCustomer({tut:true})) { tut.spawned = true; tut.cust = lastCust; } }
   if (tut.i > TUT_FIRST && !tut.last && tut.cust && !tut.cust.ticket && tut.i < TUT.length - 1) { tutGo(TUT.length - 1); return; }
-  if (s.ready && s.ready()) { tutGo(tut.i + 1); return; }
+  if (s.close) { if (s.ready && s.ready()) tut.armed = true; if (tut.armed && s.close()) { tutGo(tut.i + 1); return; } }
+  else if (s.ready && s.ready()) { tutGo(tut.i + 1); return; }
   const el = coachEl(), hide = ['#mHelp', '#mSet', '#mIntro', '#mDay'].some(id => !$(id).hidden);
   el.hidden = hide; if (hide) { clearHl(); return; }
   el.classList.toggle('tm', anyModal() && !el.dataset.dr);
